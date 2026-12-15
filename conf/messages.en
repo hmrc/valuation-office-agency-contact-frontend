@@ -758,6 +758,9 @@ confirmation.existing.p1 = We will add any new details you have given us to your
 confirmation.existing.p2 = We will contact you with an update to your enquiry using the contact details you have supplied.
 confirmation.email.sent = We have sent a confirmation email to
 confirmation.whatHappensnext = What happens next
+feedback.link.text = What did you think of this service?
+feedback.link.legend = (takes 30 seconds)
+
 confirmation.feedback = Feedback
 confirmation.feedback.satisfaction.label = Overall, how would you describe your experience with the form?
 confirmation.feedback.details.label = How could we improve this service? (optional)

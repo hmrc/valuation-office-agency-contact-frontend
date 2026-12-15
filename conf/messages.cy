@@ -763,6 +763,9 @@ confirmation.existing.p1 = Byddwn yn ychwanegu unrhyw fanylion newydd rydych chi
 confirmation.existing.p2 = Byddwn yn cysylltu â chi gyda diweddariad i’ch ymholiad gan ddefnyddio’r manylion cyswllt rydych chi wedi’u darparu.
 confirmation.email.sent = Rydym wedi anfon e-bost cadarnhaol i
 confirmation.whatHappensnext = Yr hyn sy’n digwydd nesaf
+feedback.link.text = Beth yw eich barn am y gwasanaeth hwn?
+feedback.link.legend = (bydd yn cymryd 30 eiliad)
+
 confirmation.feedback = Adborth
 confirmation.feedback.satisfaction.label = Yn gyffredinol, sut y byddech yn disgrifio’ch profiad gyda’r ffurflen hon?
 confirmation.feedback.details.label = Sut y gallwn wella’r gwasanaeth hwn? (dewisol)
