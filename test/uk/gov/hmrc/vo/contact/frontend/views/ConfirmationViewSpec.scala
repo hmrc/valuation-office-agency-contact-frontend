@@ -17,7 +17,6 @@
 package uk.gov.hmrc.vo.contact.frontend.views
 
 import org.jsoup.nodes.Document.OutputSettings
-import uk.gov.hmrc.vo.contact.frontend.forms.SatisfactionSurveyForm
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
 import uk.gov.hmrc.vo.contact.frontend.views.html.{confirmation => Confirmation}
 import uk.gov.hmrc.vo.contact.frontend.models.*
@@ -51,10 +50,10 @@ class ConfirmationViewSpec extends ViewBehaviours:
   def confirmation: html.confirmation = inject[Confirmation]
 
   def view: () => HtmlFormat.Appendable =
-    () => confirmation(contact, answerSectionNew, whatHappensNew, SatisfactionSurveyForm.apply())(using getRequest, messages)
+    () => confirmation(contact, answerSectionNew, whatHappensNew)(using getRequest, messages)
 
   def alternativeView: () => HtmlFormat.Appendable =
-    () => confirmation(alternativeContact, answerSectionNew, whatHappensNew, SatisfactionSurveyForm.apply())(using getRequest, messages)
+    () => confirmation(alternativeContact, answerSectionNew, whatHappensNew)(using getRequest, messages)
 
   "Confirmation view" should {
 
@@ -68,10 +67,7 @@ class ConfirmationViewSpec extends ViewBehaviours:
       "heading",
       "enquirySummary",
       "para1",
-      "new.p1",
-      "feedback.satisfaction.label",
-      "feedback.details.label",
-      "feedback.details.hint"
+      "new.p1"
     )
 
     "Given a property address with address line 2 and county as None it should contain a formatted address string with <br/> interstitial" in {

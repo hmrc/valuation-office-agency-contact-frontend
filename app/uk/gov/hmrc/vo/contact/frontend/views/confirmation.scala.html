@@ -14,35 +14,23 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.govukfrontend.views.html.components.{FormWithCSRF, GovukButton, GovukErrorSummary, GovukFieldset, GovukPanel, GovukRadios}
+@import uk.gov.hmrc.govukfrontend.views.html.components.GovukPanel
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.content.{HtmlContent, Text}
-@import uk.gov.hmrc.govukfrontend.views.viewmodels.errorsummary.{ErrorLink, ErrorSummary}
-@import uk.gov.hmrc.govukfrontend.views.viewmodels.fieldset.Fieldset
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.panel.Panel
-@import uk.gov.hmrc.hmrcfrontend.views.html.components.HmrcCharacterCount
-@import uk.gov.hmrc.vo.contact.frontend.forms.{SatisfactionSurvey, SatisfactionSurveyForm}
 @import uk.gov.hmrc.vo.contact.frontend.models.Contact
 @import uk.gov.hmrc.vo.contact.frontend.utils.AddressFormatters.formattedPropertyAddress
 @import uk.gov.hmrc.vo.contact.frontend.viewmodels.AnswerSection
 @import uk.gov.hmrc.vo.contact.frontend.views.html.components.PrimaryLayout
-@import uk.gov.hmrc.vo.service.model.button.SubmitButton
-@import uk.gov.hmrc.vo.service.model.input.{RadioField, TextAreaField}
 @import uk.gov.hmrc.vo.service.view.html.FeedbackLink
 @import uk.gov.hmrc.vo.service.view.html.PrintLink
 
 @this(
         layout: PrimaryLayout,
         feedbackLink: FeedbackLink,
-        formWithCSRF: FormWithCSRF,
-        govukButton: GovukButton,
-        govukPanel: GovukPanel,
-        govukFieldset: GovukFieldset,
-        govukRadios: GovukRadios,
-        hmrcCharacterCount: HmrcCharacterCount,
-        govukErrorSummary: GovukErrorSummary
+        govukPanel: GovukPanel
 )
 
-@(contact: Contact, answerSections: AnswerSection, whatHappensNextMessages: Seq[String], form: Form[SatisfactionSurvey])(implicit request: RequestHeader, messages: Messages)
+@(contact: Contact, answerSections: AnswerSection, whatHappensNextMessages: Seq[String])(implicit request: RequestHeader, messages: Messages)
 
 @panelContent = {
 @messages("confirmation.para1") <br />
@@ -53,9 +41,6 @@
     pageTitle = messages("confirmation.title"),
     showH1 = false
 ) {
-    @if(form.hasErrors) {
-        <script type="text/javascript"> window.location = '#error-summary-heading'</script>
-    }
     <section tabindex="0">
     @govukPanel(Panel(title = Text(messages("confirmation.heading")), headingLevel = 1,
         content = HtmlContent(panelContent)

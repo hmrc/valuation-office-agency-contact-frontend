@@ -763,29 +763,9 @@ confirmation.existing.p1 = Byddwn yn ychwanegu unrhyw fanylion newydd rydych chi
 confirmation.existing.p2 = Byddwn yn cysylltu â chi gyda diweddariad i’ch ymholiad gan ddefnyddio’r manylion cyswllt rydych chi wedi’u darparu.
 confirmation.email.sent = Rydym wedi anfon e-bost cadarnhaol i
 confirmation.whatHappensnext = Yr hyn sy’n digwydd nesaf
+
 feedback.link.text = Beth yw eich barn am y gwasanaeth hwn?
 feedback.link.legend = (bydd yn cymryd 30 eiliad)
-
-confirmation.feedback = Adborth
-confirmation.feedback.satisfaction.label = Yn gyffredinol, sut y byddech yn disgrifio’ch profiad gyda’r ffurflen hon?
-confirmation.feedback.details.label = Sut y gallwn wella’r gwasanaeth hwn? (dewisol)
-confirmation.feedback.details.hint = Peidiwch â chynnwys unrhyw wybodaeth bersonol nac ariannol, er enghraifft eich rhif Yswiriant Gwladol neu rifau cardiau credyd.
-confirmation.feedback.satisfaction.verySatisfied.label = Bodlon iawn
-confirmation.feedback.satisfaction.satisfied.label = Bodlon
-confirmation.feedback.satisfaction.neither.label = Ddim yn fodlon nac yn anfodlon
-confirmation.feedback.satisfaction.dissatisfied.label = Anfodlon
-confirmation.feedback.satisfaction.veryDissatisfied.label = Anfodlon iawn
-satisfactionSurvey.satisfaction = Dewiswch sut y byddech chi’n disgrifio’ch profiad
-satisfactionSurvey.details = Rhaid i’r adborth gynnwys llythrennau a i z, rhifau 0 i 9, cysylltnodau, bylchau a chollnodau yn unig
-button.feedback.label = Anfon adborth
-error.required.feedback = Dewiswch sut y byddech chi’n disgrifio’ch profiad
-error.message.max_length.feedback = Rhaid i’r adborth fod yn 1200 nod neu lai
-error.message.xss-invalid.feedback = Rhaid i’r adborth gynnwys llythrennau a i z, rhifau 0 i 9, cysylltnodau, bylchau a chollnodau yn unig
-
-# SURVEY THANKYOU
-###############################
-feedback.thankyou.title = Diolch am eich adborth
-feedback.anotherForm=Cyflwyno ffurflen arall
 
 valuationAdvice.title = Manylion cyswllt ar gyfer Gwasanaethau Prisiwr Dosbarth (GPD)
 valuationAdvice.email-title = E-bost:
