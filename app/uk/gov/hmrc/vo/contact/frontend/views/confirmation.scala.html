@@ -32,8 +32,8 @@
 @(contact: Contact, answerSections: AnswerSection, whatHappensNextMessages: Seq[String])(implicit request: RequestHeader, messages: Messages)
 
 @panelContent = {
-@messages("confirmation.para1") <br />
-@Html(formattedPropertyAddress(contact.propertyAddress, ", "))
+  @messages("confirmation.para1") <br/>
+  @Html(formattedPropertyAddress(contact.propertyAddress, ", "))
 }
 
 @layout(
@@ -75,9 +75,8 @@
 
     @PrintLink("site.print.button")
 
-    <section class="govuk-!-display-none-print">
-        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-display-none-print" />
 
-        @feedbackLink("submit")
-    </section>
+    @feedbackLink("submit")
+
 }
