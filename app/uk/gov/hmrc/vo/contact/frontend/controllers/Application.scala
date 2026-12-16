@@ -16,9 +16,10 @@
 
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
+import jakarta.inject.{Inject, Singleton}
 import play.api.i18n.{I18nSupport, Messages, MessagesApi}
-import play.api.{Configuration, mvc}
 import play.api.mvc.{AnyContent, MessagesControllerComponents}
+import play.api.{Configuration, mvc}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.vo.contact.frontend.connectors.DataCacheConnector
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.DataRetrievalAction
@@ -27,7 +28,6 @@ import uk.gov.hmrc.vo.contact.frontend.models.event.Logout
 import uk.gov.hmrc.vo.contact.frontend.views.html.contactReason
 import uk.gov.hmrc.vo.service.connectors.AuditService
 
-import jakarta.inject.{Inject, Singleton}
 import scala.concurrent.ExecutionContext
 
 @Singleton

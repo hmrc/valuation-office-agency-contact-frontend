@@ -18,7 +18,7 @@ package uk.gov.hmrc.vo.contact.frontend.views
 
 import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{propertyEnglandLetsNoAction => england_lets_no_action}
+import uk.gov.hmrc.vo.contact.frontend.views.html.propertyEnglandLetsNoAction as england_lets_no_action
 
 class PropertyEnglandLetsNoActionViewSpec extends ViewBehaviours:
 

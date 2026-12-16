@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.vo.contact.frontend.forms
 
+import play.api.data.Form
 import uk.gov.hmrc.vo.contact.frontend.forms.behaviours.FormBehaviours
 import uk.gov.hmrc.vo.contact.frontend.models.TellUsMore
-import play.api.data.Form
 
 class TellUsMoreFormSpec extends FormBehaviours:
 

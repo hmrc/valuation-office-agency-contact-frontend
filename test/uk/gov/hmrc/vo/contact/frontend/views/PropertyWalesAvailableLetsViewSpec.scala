@@ -17,13 +17,13 @@
 package uk.gov.hmrc.vo.contact.frontend.views
 
 import play.api.data.Form
+import play.api.mvc.Call
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.controllers.routes
 import uk.gov.hmrc.vo.contact.frontend.forms.PropertyWalesAvailableLetsForm
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{propertyWalesAvailableLets => property_wales_available_lets}
-import play.api.mvc.Call
-import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.views.html.propertyWalesAvailableLets
+import uk.gov.hmrc.vo.contact.frontend.views.html.propertyWalesAvailableLets as property_wales_available_lets
 
 class PropertyWalesAvailableLetsViewSpec extends ViewBehaviours:
 

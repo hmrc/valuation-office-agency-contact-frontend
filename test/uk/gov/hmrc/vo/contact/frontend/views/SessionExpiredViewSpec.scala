@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views
 
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
 import uk.gov.hmrc.vo.contact.frontend.views.html.error.session_expired
-import play.twirl.api.HtmlFormat
 
 class SessionExpiredViewSpec extends ViewBehaviours:
 

@@ -17,11 +17,11 @@
 package uk.gov.hmrc.vo.contact.frontend.views
 
 import play.api.data.Form
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.forms.AnnexeForm
 import uk.gov.hmrc.vo.contact.frontend.models.NormalMode
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{councilTaxAnnexe => council_tax_annexe}
-import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.html.councilTaxAnnexe as council_tax_annexe
 
 class CouncilTaxAnnexViewSpec extends ViewBehaviours:
 

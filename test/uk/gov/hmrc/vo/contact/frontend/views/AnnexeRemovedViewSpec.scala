@@ -16,10 +16,10 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views
 
-import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{annexeRemoved => annexe_removed}
 import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
 import uk.gov.hmrc.vo.contact.frontend.views.html.annexeRemoved
+import uk.gov.hmrc.vo.contact.frontend.views.html.annexeRemoved as annexe_removed
 
 class AnnexeRemovedViewSpec extends ViewBehaviours:
 

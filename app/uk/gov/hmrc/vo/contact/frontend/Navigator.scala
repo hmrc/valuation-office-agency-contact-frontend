@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.vo.contact.frontend
 
+import jakarta.inject.{Inject, Singleton}
 import play.api.Logging
 import play.api.mvc.Call
 import uk.gov.hmrc.http.HeaderCarrier
@@ -26,8 +27,6 @@ import uk.gov.hmrc.vo.contact.frontend.models.event.ContinueNextPage
 import uk.gov.hmrc.vo.contact.frontend.models.{CheckMode, Mode, NormalMode}
 import uk.gov.hmrc.vo.contact.frontend.utils.UserAnswers
 import uk.gov.hmrc.vo.service.connectors.AuditService
-
-import jakarta.inject.{Inject, Singleton}
 
 @Singleton
 class Navigator @Inject() (

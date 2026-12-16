@@ -16,10 +16,10 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views
 
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.models.NormalMode
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{councilTaxBandForNew => council_tax_band_for_new}
-import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.html.councilTaxBandForNew as council_tax_band_for_new
 
 class CouncilTaxBandForNewViewSpec extends ViewBehaviours:
 

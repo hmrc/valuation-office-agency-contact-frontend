@@ -27,8 +27,8 @@ import uk.gov.hmrc.vo.contact.frontend.journey.model.TellUsMorePage
 import uk.gov.hmrc.vo.contact.frontend.models.*
 import uk.gov.hmrc.vo.contact.frontend.utils.{CheckYourAnswersHelper, MessageControllerComponentsHelpers, UserAnswers}
 import uk.gov.hmrc.vo.contact.frontend.viewmodels.AnswerSection
-import uk.gov.hmrc.vo.contact.frontend.views.html.{check_your_answers, error}
 import uk.gov.hmrc.vo.contact.frontend.views.html.error.internal_server_error
+import uk.gov.hmrc.vo.contact.frontend.views.html.{check_your_answers, error}
 import uk.gov.hmrc.vo.service.connectors.AuditService
 
 import java.time.LocalDate

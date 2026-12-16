@@ -16,8 +16,8 @@
 
 package uk.gov.hmrc.vo.contact.frontend.forms
 
-import uk.gov.hmrc.vo.contact.frontend.forms.behaviours.FormBehaviours
 import play.api.data.Form
+import uk.gov.hmrc.vo.contact.frontend.forms.behaviours.FormBehaviours
 
 class BusinessRatesSubcategoryFormSpec extends FormBehaviours:
 

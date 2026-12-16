@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views
 
-import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{propertyWalesLets => wales_lets}
 import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
+import uk.gov.hmrc.vo.contact.frontend.views.html.propertyWalesLets as wales_lets
 
 class PropertyWalesLetsViewSpec extends ViewBehaviours:
 

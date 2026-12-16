@@ -16,10 +16,10 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views
 
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.models.NormalMode
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{providingLettings => providing_lettings}
-import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.html.providingLettings as providing_lettings
 
 class ProvidingLettingsViewSpec extends ViewBehaviours:
 

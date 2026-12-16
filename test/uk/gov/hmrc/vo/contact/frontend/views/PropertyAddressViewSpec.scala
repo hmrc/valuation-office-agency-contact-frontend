@@ -17,11 +17,11 @@
 package uk.gov.hmrc.vo.contact.frontend.views
 
 import play.api.data.Form
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.forms.PropertyAddressForm.propertyAddressForm
 import uk.gov.hmrc.vo.contact.frontend.models.{NormalMode, PropertyAddress}
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.QuestionViewBehaviours
 import uk.gov.hmrc.vo.contact.frontend.views.html.propertyAddress
-import play.twirl.api.HtmlFormat
 
 class PropertyAddressViewSpec extends QuestionViewBehaviours[PropertyAddress]:
 

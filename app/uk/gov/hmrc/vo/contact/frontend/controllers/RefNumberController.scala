@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
+import jakarta.inject.Inject
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
@@ -28,7 +29,6 @@ import uk.gov.hmrc.vo.contact.frontend.models.Mode
 import uk.gov.hmrc.vo.contact.frontend.utils.UserAnswers
 import uk.gov.hmrc.vo.contact.frontend.views.html.refNumber as ref_number
 
-import jakarta.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class RefNumberController @Inject() (

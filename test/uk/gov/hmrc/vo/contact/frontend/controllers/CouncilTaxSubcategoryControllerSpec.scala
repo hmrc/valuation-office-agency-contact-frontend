@@ -18,20 +18,20 @@ package uk.gov.hmrc.vo.contact.frontend.controllers
 
 import play.api.data.Form
 import play.api.libs.json.JsString
+import play.api.mvc.Call
+import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.FakeNavigator
 import uk.gov.hmrc.vo.contact.frontend.connectors.DataCacheConnector
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.*
-import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.forms.CouncilTaxSubcategoryForm
 import uk.gov.hmrc.vo.contact.frontend.identifiers.CouncilTaxSubcategoryId
 import uk.gov.hmrc.vo.contact.frontend.models.{CacheMap, NormalMode}
 import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
-import uk.gov.hmrc.vo.contact.frontend.views.html.{councilTaxSubcategory => council_tax_subcategory}
+import uk.gov.hmrc.vo.contact.frontend.views.html
+import uk.gov.hmrc.vo.contact.frontend.views.html.councilTaxSubcategory as council_tax_subcategory
 import uk.gov.hmrc.vo.service.connectors.AuditService
 
 import scala.concurrent.Future
-import play.api.mvc.Call
-import uk.gov.hmrc.vo.contact.frontend.views.html
 
 class CouncilTaxSubcategoryControllerSpec extends ControllerSpecBase:
 

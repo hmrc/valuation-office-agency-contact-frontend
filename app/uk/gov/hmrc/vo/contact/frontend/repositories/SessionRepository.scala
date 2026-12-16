@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.vo.contact.frontend.repositories
 
+import jakarta.inject.{Inject, Singleton}
 import play.api.libs.json.{Reads, Writes}
 import play.api.{Configuration, Logging}
 import uk.gov.hmrc.mongo.cache.CacheIdType.SimpleCacheId
@@ -24,7 +25,6 @@ import uk.gov.hmrc.mongo.{MongoComponent, TimestampSupport}
 import uk.gov.hmrc.vo.contact.frontend.models.CacheMap
 
 import java.util.concurrent.TimeUnit.SECONDS
-import jakarta.inject.{Inject, Singleton}
 import scala.concurrent.duration.Duration
 import scala.concurrent.{ExecutionContext, Future}
 

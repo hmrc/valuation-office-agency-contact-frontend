@@ -18,15 +18,15 @@ package uk.gov.hmrc.vo.contact.frontend.utils
 
 import play.api.i18n.{Lang, Messages}
 import play.api.libs.json.JsString
+import uk.gov.hmrc.vo.contact.frontend.FakeUserAnswers
 import uk.gov.hmrc.vo.contact.frontend.controllers.routes
 import uk.gov.hmrc.vo.contact.frontend.journey.JourneyMap.changeModePrefix
 import uk.gov.hmrc.vo.contact.frontend.journey.model.TellUsMorePage
 import uk.gov.hmrc.vo.contact.frontend.models.*
-import uk.gov.hmrc.vo.contact.frontend.utils.{CheckYourAnswersHelper, UserAnswers}
-import uk.gov.hmrc.vo.contact.frontend.viewmodels.AnswerRow
 import uk.gov.hmrc.vo.contact.frontend.utils.AddressFormatters.*
 import uk.gov.hmrc.vo.contact.frontend.utils.ContactFormatter.*
-import uk.gov.hmrc.vo.contact.frontend.FakeUserAnswers
+import uk.gov.hmrc.vo.contact.frontend.utils.{CheckYourAnswersHelper, UserAnswers}
+import uk.gov.hmrc.vo.contact.frontend.viewmodels.AnswerRow
 import uk.gov.hmrc.vo.unit.test.BaseAppSpec
 
 import java.util.Locale

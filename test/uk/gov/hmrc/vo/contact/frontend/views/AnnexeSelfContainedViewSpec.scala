@@ -16,10 +16,10 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views
 
-import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{annexeSelfContained => annexe_self_contained}
 import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
 import uk.gov.hmrc.vo.contact.frontend.views.html.annexeSelfContained
+import uk.gov.hmrc.vo.contact.frontend.views.html.annexeSelfContained as annexe_self_contained
 
 class AnnexeSelfContainedViewSpec extends ViewBehaviours:
 

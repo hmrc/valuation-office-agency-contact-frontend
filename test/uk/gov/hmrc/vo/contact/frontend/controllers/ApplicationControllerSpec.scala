@@ -17,12 +17,12 @@
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
 import play.api.data.Form
+import play.api.mvc.AnyContentAsEmpty
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.forms.EnquiryCategoryForm
-import uk.gov.hmrc.vo.contact.frontend.views.html.{contactReason => contact_reason}
-import play.api.mvc.AnyContentAsEmpty
 import uk.gov.hmrc.vo.contact.frontend.views.html
+import uk.gov.hmrc.vo.contact.frontend.views.html.contactReason as contact_reason
 
 class ApplicationControllerSpec extends ControllerSpecBase:
 

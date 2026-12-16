@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
+import jakarta.inject.{Inject, Singleton}
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
@@ -23,8 +24,6 @@ import uk.gov.hmrc.vo.contact.frontend.controllers.actions.DataRetrievalAction
 import uk.gov.hmrc.vo.contact.frontend.models.event.UserTimeout
 import uk.gov.hmrc.vo.contact.frontend.views.html.error.session_expired
 import uk.gov.hmrc.vo.service.connectors.AuditService
-
-import jakarta.inject.{Inject, Singleton}
 
 @Singleton
 class SessionExpiredController @Inject() (

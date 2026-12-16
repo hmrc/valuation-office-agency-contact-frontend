@@ -18,8 +18,8 @@ package uk.gov.hmrc.vo.contact.frontend.views
 
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
-import play.twirl.api.Html
 import org.scalatest.Assertion
+import play.twirl.api.Html
 import uk.gov.hmrc.vo.unit.test.BaseAppSpec
 
 trait ViewSpecBase extends BaseAppSpec:

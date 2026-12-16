@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.vo.contact.frontend.journey
 
+import jakarta.inject.{Inject, Singleton}
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.Results.NotFound
 import play.api.mvc.{ActionRefiner, Request, Result}
@@ -25,7 +26,6 @@ import uk.gov.hmrc.vo.contact.frontend.journey.pages.*
 import uk.gov.hmrc.vo.contact.frontend.models.requests.DataRequest
 import uk.gov.hmrc.vo.contact.frontend.views.html.error.page_not_found
 
-import jakarta.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
 /**

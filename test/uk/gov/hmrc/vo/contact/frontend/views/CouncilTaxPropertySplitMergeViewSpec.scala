@@ -16,11 +16,11 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views
 
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.models.NormalMode
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{propertySplitMerge => property_split_merge}
-import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.views.html.propertySplitMerge
+import uk.gov.hmrc.vo.contact.frontend.views.html.propertySplitMerge as property_split_merge
 
 class CouncilTaxPropertySplitMergeViewSpec extends ViewBehaviours:
 

@@ -17,11 +17,11 @@
 package uk.gov.hmrc.vo.contact.frontend.views
 
 import org.jsoup.nodes.Document.OutputSettings
-import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{confirmation => Confirmation}
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.models.*
 import uk.gov.hmrc.vo.contact.frontend.viewmodels.{AnswerRow, AnswerSection}
-import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
+import uk.gov.hmrc.vo.contact.frontend.views.html.confirmation as Confirmation
 
 class ConfirmationViewSpec extends ViewBehaviours:
 

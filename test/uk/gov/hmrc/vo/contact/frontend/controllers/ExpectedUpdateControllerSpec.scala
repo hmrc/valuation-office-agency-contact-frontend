@@ -16,12 +16,12 @@
 
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
+import play.api.mvc.Call
 import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.DataRetrievalAction
 import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
-import uk.gov.hmrc.vo.contact.frontend.views.html.{expectedUpdate => expected_update}
-import play.api.mvc.Call
 import uk.gov.hmrc.vo.contact.frontend.views.html
+import uk.gov.hmrc.vo.contact.frontend.views.html.expectedUpdate as expected_update
 
 class ExpectedUpdateControllerSpec extends ControllerSpecBase:
 

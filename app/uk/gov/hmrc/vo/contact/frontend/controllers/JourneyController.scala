@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
+import jakarta.inject.Inject
 import play.api.data.Form
 import play.api.i18n.{I18nSupport, Lang, MessagesApi}
 import play.api.mvc
@@ -31,7 +32,6 @@ import uk.gov.hmrc.vo.contact.frontend.utils.UserAnswers
 import uk.gov.hmrc.vo.contact.frontend.views.html.journey.{categoryRouter, customizedContent, notImplemented, singleTextarea}
 import uk.gov.hmrc.vo.service.connectors.AuditService
 
-import jakarta.inject.Inject
 import scala.concurrent.ExecutionContext
 
 /**

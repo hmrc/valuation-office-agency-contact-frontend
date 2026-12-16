@@ -16,12 +16,12 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views.behaviours
 
-import java.util.Locale
-
+import org.scalatest.Assertion
 import play.api.i18n.Lang
 import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.views.ViewSpecBase
-import org.scalatest.Assertion
+
+import java.util.Locale
 
 trait ViewBehaviours extends ViewSpecBase:
 

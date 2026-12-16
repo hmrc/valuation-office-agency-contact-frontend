@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views
 
-import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{checkFairRentApplication => check_fair_rent_application}
 import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
+import uk.gov.hmrc.vo.contact.frontend.views.html.checkFairRentApplication as check_fair_rent_application
 
 class CheckFairRentApplicationViewSpec extends ViewBehaviours:
 

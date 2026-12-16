@@ -20,8 +20,8 @@ import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.Navigator
 import uk.gov.hmrc.vo.contact.frontend.connectors.DataCacheConnector
 import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
-import uk.gov.hmrc.vo.contact.frontend.views.html.{providingLettings => providing_lettings}
 import uk.gov.hmrc.vo.contact.frontend.views.html
+import uk.gov.hmrc.vo.contact.frontend.views.html.providingLettings as providing_lettings
 
 class ProvidingLettingsControllerSpec extends ControllerSpecBase:
 
