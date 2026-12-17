@@ -1,10 +1,5 @@
 checkYourAnswers.title = Check your answers
 
-# Phase banner
-phase.banner.before = This is a new service.
-phase.banner.link =
-phase.banner.after =
-
 hintText.optional = (optional)
 
 error.prefix = Error:

@@ -1,10 +1,5 @@
 checkYourAnswers.title = Gwiriwch eich atebion
 
-# Phase banner
-phase.banner.before = Gwasanaeth newydd yw hwn.
-phase.banner.link =
-phase.banner.after =
- 
 hintText.optional = (opsiynol)
 
 error.prefix = Gwall:
