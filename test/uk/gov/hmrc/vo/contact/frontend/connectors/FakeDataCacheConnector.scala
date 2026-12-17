@@ -19,8 +19,8 @@ package uk.gov.hmrc.vo.contact.frontend.connectors
 import play.api.libs.json.Format
 import uk.gov.hmrc.vo.contact.frontend.models.CacheMap
 
-import scala.concurrent.Future
 import scala.concurrent.ExecutionContext.Implicits.global
+import scala.concurrent.Future
 
 object FakeDataCacheConnector extends DataCacheConnector:
 

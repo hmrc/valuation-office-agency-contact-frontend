@@ -16,13 +16,12 @@
 
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
+import jakarta.inject.Singleton
 import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.{DataRequiredActionImpl, DataRetrievalAction}
 import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
 import uk.gov.hmrc.vo.contact.frontend.views.html.propertySplitMerge
 import uk.gov.hmrc.vo.contact.frontend.views.html.propertySplitMerge as property_split_merge
-
-import jakarta.inject.Singleton
 
 @Singleton
 class PropertySplitMergeControllerSpec extends ControllerSpecBase:

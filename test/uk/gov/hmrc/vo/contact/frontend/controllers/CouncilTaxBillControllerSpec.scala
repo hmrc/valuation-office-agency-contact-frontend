@@ -19,8 +19,8 @@ package uk.gov.hmrc.vo.contact.frontend.controllers
 import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.{DataRequiredActionImpl, DataRetrievalAction}
 import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
-import uk.gov.hmrc.vo.contact.frontend.views.html.{councilTaxBill => council_tax_bill}
 import uk.gov.hmrc.vo.contact.frontend.views.html
+import uk.gov.hmrc.vo.contact.frontend.views.html.councilTaxBill as council_tax_bill
 
 class CouncilTaxBillControllerSpec extends ControllerSpecBase:
 

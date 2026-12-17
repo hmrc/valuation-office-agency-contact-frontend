@@ -17,8 +17,8 @@
 package uk.gov.hmrc.vo.contact.frontend.controllers.actions
 
 import com.google.inject.{ImplementedBy, Inject}
-import play.api.mvc.{ActionRefiner, Result}
 import play.api.mvc.Results.Redirect
+import play.api.mvc.{ActionRefiner, Result}
 import uk.gov.hmrc.vo.contact.frontend.controllers.*
 import uk.gov.hmrc.vo.contact.frontend.models.requests.{DataRequest, OptionalDataRequest}
 

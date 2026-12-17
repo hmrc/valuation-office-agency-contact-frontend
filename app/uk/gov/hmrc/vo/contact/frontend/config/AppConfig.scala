@@ -16,12 +16,11 @@
 
 package uk.gov.hmrc.vo.contact.frontend.config
 
+import jakarta.inject.{Inject, Singleton}
 import play.api.Configuration
 import play.api.mvc.{Call, RequestHeader}
 import uk.gov.hmrc.vo.contact.frontend.controllers.routes
 import uk.gov.hmrc.vo.service.config.VOServiceConfig
-
-import jakarta.inject.{Inject, Singleton}
 
 @Singleton
 class AppConfig @Inject() (val configuration: Configuration) extends VOServiceConfig:

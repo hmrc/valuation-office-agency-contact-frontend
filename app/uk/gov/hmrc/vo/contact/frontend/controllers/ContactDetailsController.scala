@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
+import jakarta.inject.Inject
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{AnyContent, MessagesControllerComponents}
 import play.api.{Logging, mvc}
@@ -31,7 +32,6 @@ import uk.gov.hmrc.vo.contact.frontend.models.{ContactDetails, Mode, NormalMode}
 import uk.gov.hmrc.vo.contact.frontend.utils.UserAnswers
 import uk.gov.hmrc.vo.contact.frontend.views.html.contactDetails
 
-import jakarta.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class ContactDetailsController @Inject() (

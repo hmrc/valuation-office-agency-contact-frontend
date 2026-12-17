@@ -18,7 +18,7 @@ package uk.gov.hmrc.vo.contact.frontend.utils
 
 import uk.gov.hmrc.vo.contact.frontend.identifiers.*
 import uk.gov.hmrc.vo.contact.frontend.journey.model.TellUsMorePage.lastTellUsMorePage
-import uk.gov.hmrc.vo.contact.frontend.models.{CacheMap, Contact, ContactDetails, PropertyAddress, TellUsMore}
+import uk.gov.hmrc.vo.contact.frontend.models.*
 import uk.gov.hmrc.vo.contact.frontend.viewmodels.AnswerSection
 
 import java.time.LocalDate

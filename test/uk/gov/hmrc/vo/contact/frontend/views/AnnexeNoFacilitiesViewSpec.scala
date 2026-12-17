@@ -16,10 +16,10 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views
 
-import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{annexeNoFacilities => annexe_no_facilities}
 import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
 import uk.gov.hmrc.vo.contact.frontend.views.html.annexeNoFacilities
+import uk.gov.hmrc.vo.contact.frontend.views.html.annexeNoFacilities as annexe_no_facilities
 
 class AnnexeNoFacilitiesViewSpec extends ViewBehaviours:
 

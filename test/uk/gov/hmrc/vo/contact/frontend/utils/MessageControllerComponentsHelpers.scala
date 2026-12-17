@@ -18,7 +18,7 @@ package uk.gov.hmrc.vo.contact.frontend.utils
 
 import play.api.http.FileMimeTypes
 import play.api.i18n.{Langs, MessagesApi}
-import play.api.mvc.{ActionBuilder, AnyContent, DefaultMessagesActionBuilderImpl, MessagesActionBuilder, MessagesControllerComponents, PlayBodyParsers, Request}
+import play.api.mvc.*
 import play.api.test.Helpers
 
 import scala.concurrent.ExecutionContext

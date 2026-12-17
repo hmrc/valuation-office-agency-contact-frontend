@@ -18,6 +18,8 @@ package uk.gov.hmrc.vo.contact.frontend.views
 
 import org.jsoup.nodes.Document.OutputSettings
 import play.api.i18n.{Lang, Messages}
+import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.FakeUserAnswers
 import uk.gov.hmrc.vo.contact.frontend.models.*
 import uk.gov.hmrc.vo.contact.frontend.utils.CheckYourAnswersHelper
 import uk.gov.hmrc.vo.contact.frontend.viewmodels.AnswerSection
@@ -25,8 +27,6 @@ import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
 import uk.gov.hmrc.vo.contact.frontend.views.html.check_your_answers
 
 import java.util.Locale
-import play.twirl.api.HtmlFormat
-import uk.gov.hmrc.vo.contact.frontend.FakeUserAnswers
 
 class CheckYourAnswersViewSpec extends ViewBehaviours:
 

@@ -19,10 +19,9 @@ package uk.gov.hmrc.vo.contact.frontend.controllers
 import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.{DataRequiredActionImpl, DataRetrievalAction}
 import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
-import uk.gov.hmrc.vo.contact.frontend.views.html.{councilTaxPropertyEmpty => council_tax_property_empty}
-import uk.gov.hmrc.vo.contact.frontend.views.html.{businessRatesPropertyEmpty => business_rates_property_empty}
 import uk.gov.hmrc.vo.contact.frontend.views.html
-import uk.gov.hmrc.vo.contact.frontend.views.html.councilTaxPropertyEmpty
+import uk.gov.hmrc.vo.contact.frontend.views.html.{councilTaxPropertyEmpty, businessRatesPropertyEmpty as business_rates_property_empty}
+import uk.gov.hmrc.vo.contact.frontend.views.html.councilTaxPropertyEmpty as council_tax_property_empty
 
 class PropertyEmptyControllerSpec extends ControllerSpecBase:
 

@@ -18,17 +18,17 @@ package uk.gov.hmrc.vo.contact.frontend.controllers
 
 import play.api.data.Form
 import play.api.libs.json.Json
+import play.api.mvc.Call
+import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.FakeNavigator
 import uk.gov.hmrc.vo.contact.frontend.connectors.FakeDataCacheConnector
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.*
-import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.forms.PropertyAddressForm.propertyAddressForm
 import uk.gov.hmrc.vo.contact.frontend.identifiers.PropertyAddressId
 import uk.gov.hmrc.vo.contact.frontend.models.{CacheMap, NormalMode, PropertyAddress}
 import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
-import uk.gov.hmrc.vo.contact.frontend.views.html.propertyAddress
-import play.api.mvc.Call
 import uk.gov.hmrc.vo.contact.frontend.views.html
+import uk.gov.hmrc.vo.contact.frontend.views.html.propertyAddress
 
 class PropertyAddressControllerSpec extends ControllerSpecBase:
 

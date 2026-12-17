@@ -22,8 +22,8 @@ import uk.gov.hmrc.vo.contact.frontend.models.CacheMap
 import uk.gov.hmrc.vo.contact.frontend.models.requests.OptionalDataRequest
 import uk.gov.hmrc.vo.contact.frontend.utils.UserAnswers
 
-import scala.concurrent.{ExecutionContext, Future}
 import scala.concurrent.ExecutionContext.Implicits.global
+import scala.concurrent.{ExecutionContext, Future}
 
 class FakeDataRetrievalAction(cacheMapToReturn: Option[CacheMap]) extends DataRetrievalAction:
 

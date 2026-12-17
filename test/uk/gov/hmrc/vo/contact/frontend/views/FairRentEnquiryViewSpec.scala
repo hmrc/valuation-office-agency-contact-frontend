@@ -17,12 +17,12 @@
 package uk.gov.hmrc.vo.contact.frontend.views
 
 import play.api.data.Form
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.forms.FairRentEnquiryForm
 import uk.gov.hmrc.vo.contact.frontend.models.NormalMode
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{fairRentEnquiry => fair_rent_enquiry}
-import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.views.html.fairRentEnquiry
+import uk.gov.hmrc.vo.contact.frontend.views.html.fairRentEnquiry as fair_rent_enquiry
 
 class FairRentEnquiryViewSpec extends ViewBehaviours:
 

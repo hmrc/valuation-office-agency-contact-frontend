@@ -16,11 +16,11 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views
 
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.forms.BusinessRatesPropertyForm
 import uk.gov.hmrc.vo.contact.frontend.models.NormalMode
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{businessRatesPropertyEnquiry => business_rates_property_enquiry}
-import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.html.businessRatesPropertyEnquiry as business_rates_property_enquiry
 
 class BusinessRatesPropertyEnquiryViewSpec extends ViewBehaviours:
 

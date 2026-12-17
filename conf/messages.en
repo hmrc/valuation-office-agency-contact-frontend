@@ -1,10 +1,5 @@
 checkYourAnswers.title = Check your answers
 
-# Phase banner
-phase.banner.before = This is a new service.
-phase.banner.link =
-phase.banner.after =
-
 hintText.optional = (optional)
 
 error.prefix = Error:
@@ -758,26 +753,9 @@ confirmation.existing.p1 = We will add any new details you have given us to your
 confirmation.existing.p2 = We will contact you with an update to your enquiry using the contact details you have supplied.
 confirmation.email.sent = We have sent a confirmation email to
 confirmation.whatHappensnext = What happens next
-confirmation.feedback = Feedback
-confirmation.feedback.satisfaction.label = Overall, how would you describe your experience with the form?
-confirmation.feedback.details.label = How could we improve this service? (optional)
-confirmation.feedback.details.hint = Do not include personal or financial information like your National Insurance number or credit card details.
-confirmation.feedback.satisfaction.verySatisfied.label = Very satisfied
-confirmation.feedback.satisfaction.satisfied.label = Satisfied
-confirmation.feedback.satisfaction.neither.label = Neither satisfied or dissatisfied
-confirmation.feedback.satisfaction.dissatisfied.label = Dissatisfied
-confirmation.feedback.satisfaction.veryDissatisfied.label = Very dissatisfied
-satisfactionSurvey.satisfaction = Select how you would describe your experience
-satisfactionSurvey.details = Feedback must only contain letters a to z, numbers 0 to 9, hyphens, spaces and apostrophes
-button.feedback.label = Send feedback
-error.required.feedback = Select how you would describe your experience
-error.message.max_length.feedback = Feedback must be 1200 characters or fewer
-error.message.xss-invalid.feedback = Feedback must only contain letters a to z, numbers 0 to 9, hyphens, spaces and apostrophes
 
-# SURVEY THANKYOU
-###############################
-feedback.thankyou.title = Thank you for your feedback
-feedback.anotherForm=Submit another form
+feedback.link.text = What did you think of this service?
+feedback.link.legend = (takes 30 seconds)
 
 valuationAdvice.title = Contact details for District Valuer Services (DVS)
 valuationAdvice.email-title = Email:

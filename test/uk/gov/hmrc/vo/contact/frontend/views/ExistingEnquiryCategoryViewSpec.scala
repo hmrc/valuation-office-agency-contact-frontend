@@ -17,12 +17,12 @@
 package uk.gov.hmrc.vo.contact.frontend.views
 
 import play.api.data.Form
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.controllers.routes
 import uk.gov.hmrc.vo.contact.frontend.forms.ExistingEnquiryCategoryForm
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{existingEnquiryCategory => existing_enquiry}
-import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.views.html.existingEnquiryCategory
+import uk.gov.hmrc.vo.contact.frontend.views.html.existingEnquiryCategory as existing_enquiry
 
 class ExistingEnquiryCategoryViewSpec extends ViewBehaviours:
 

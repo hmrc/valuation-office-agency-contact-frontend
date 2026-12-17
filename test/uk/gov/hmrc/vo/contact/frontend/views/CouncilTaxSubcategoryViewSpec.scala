@@ -17,11 +17,11 @@
 package uk.gov.hmrc.vo.contact.frontend.views
 
 import play.api.data.Form
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.forms.CouncilTaxSubcategoryForm
 import uk.gov.hmrc.vo.contact.frontend.models.NormalMode
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{councilTaxSubcategory => council_tax_subcategory}
-import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.html.councilTaxSubcategory as council_tax_subcategory
 
 class CouncilTaxSubcategoryViewSpec extends ViewBehaviours:
 

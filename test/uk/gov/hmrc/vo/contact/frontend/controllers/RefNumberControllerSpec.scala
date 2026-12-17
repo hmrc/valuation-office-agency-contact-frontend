@@ -18,6 +18,7 @@ package uk.gov.hmrc.vo.contact.frontend.controllers
 
 import play.api.data.Form
 import play.api.libs.json.JsString
+import play.api.mvc.Call
 import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.FakeNavigator
 import uk.gov.hmrc.vo.contact.frontend.connectors.FakeDataCacheConnector
@@ -26,9 +27,8 @@ import uk.gov.hmrc.vo.contact.frontend.forms.RefNumberForm
 import uk.gov.hmrc.vo.contact.frontend.identifiers.RefNumberId
 import uk.gov.hmrc.vo.contact.frontend.models.{CacheMap, NormalMode}
 import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
-import uk.gov.hmrc.vo.contact.frontend.views.html.{refNumber => ref_number}
-import play.api.mvc.Call
 import uk.gov.hmrc.vo.contact.frontend.views.html
+import uk.gov.hmrc.vo.contact.frontend.views.html.refNumber as ref_number
 
 class RefNumberControllerSpec extends ControllerSpecBase:
 

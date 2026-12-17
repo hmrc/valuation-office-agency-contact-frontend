@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
+import jakarta.inject.Inject
 import play.api.Logging
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
@@ -33,7 +34,6 @@ import uk.gov.hmrc.vo.contact.frontend.utils.UserAnswers
 import uk.gov.hmrc.vo.contact.frontend.views.html.existingEnquiryCategory
 import uk.gov.hmrc.vo.service.connectors.AuditService
 
-import jakarta.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ExistingEnquiryCategoryController @Inject() (

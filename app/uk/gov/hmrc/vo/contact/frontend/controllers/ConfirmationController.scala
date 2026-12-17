@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
+import jakarta.inject.{Inject, Singleton}
 import play.api.Logging
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
@@ -24,13 +25,11 @@ import uk.gov.hmrc.vo.contact.frontend.Navigator
 import uk.gov.hmrc.vo.contact.frontend.connectors.{EmailConnector, LightweightContactEventsConnector}
 import uk.gov.hmrc.vo.contact.frontend.controllers.ConfirmationController.*
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.{DataRequiredAction, DataRetrievalAction}
-import uk.gov.hmrc.vo.contact.frontend.forms.SatisfactionSurveyForm
 import uk.gov.hmrc.vo.contact.frontend.identifiers.CheckYourAnswersId
 import uk.gov.hmrc.vo.contact.frontend.models.NormalMode
 import uk.gov.hmrc.vo.contact.frontend.utils.UserAnswers
 import uk.gov.hmrc.vo.contact.frontend.views.html.confirmation
 
-import jakarta.inject.{Inject, Singleton}
 import scala.concurrent.ExecutionContext
 import scala.util.{Failure, Success}
 
@@ -79,7 +78,7 @@ class ConfirmationController @Inject() (
         logger.warn(s"On Page load - Navigation for Confirmation page reached without a contact and error $msg")
         throw RuntimeException(s"On Page load - Navigation for Confirmation page reached without a contact and error $msg")
 
-    Ok(confirmationView(contact, answerSections, whatHappensNextMessages(request.userAnswers), SatisfactionSurveyForm.apply()))
+    Ok(confirmationView(contact, answerSections, whatHappensNextMessages(request.userAnswers)))
   }
 
 object ConfirmationController:

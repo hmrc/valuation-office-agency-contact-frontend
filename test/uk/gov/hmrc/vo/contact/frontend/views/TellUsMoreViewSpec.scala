@@ -17,11 +17,11 @@
 package uk.gov.hmrc.vo.contact.frontend.views
 
 import play.api.data.Form
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.forms.TellUsMoreForm
 import uk.gov.hmrc.vo.contact.frontend.models.{NormalMode, TellUsMore}
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.QuestionViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{tellUsMore => tell_us_more}
-import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.html.tellUsMore as tell_us_more
 
 class TellUsMoreViewSpec extends QuestionViewBehaviours[TellUsMore]:
 

@@ -16,10 +16,10 @@
 
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
-import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
-import uk.gov.hmrc.vo.contact.frontend.views.html.{businessRatesBill => business_rates_bill}
 import play.api.test.Helpers.*
+import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
 import uk.gov.hmrc.vo.contact.frontend.views.html
+import uk.gov.hmrc.vo.contact.frontend.views.html.businessRatesBill as business_rates_bill
 
 class BusinessRatesBillControllerSpec extends ControllerSpecBase:
 

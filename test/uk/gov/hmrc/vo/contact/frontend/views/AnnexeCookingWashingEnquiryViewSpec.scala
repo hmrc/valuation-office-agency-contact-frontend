@@ -16,10 +16,10 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views
 
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.forms.AnnexeSelfContainedForm
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{annexeCookingWashingEnquiry => annexe_cooking_washing_enquiry}
-import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.html.annexeCookingWashingEnquiry as annexe_cooking_washing_enquiry
 
 class AnnexeCookingWashingEnquiryViewSpec extends ViewBehaviours:
 

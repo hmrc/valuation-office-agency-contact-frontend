@@ -16,13 +16,12 @@
 
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
+import jakarta.inject.Singleton
 import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.models.NormalMode
 import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
 import uk.gov.hmrc.vo.contact.frontend.views.html.propertyPermanentChanges
 import uk.gov.hmrc.vo.contact.frontend.views.html.propertyPermanentChanges as property_permanent_changes
-
-import jakarta.inject.Singleton
 
 @Singleton
 class PropertyPermanentChangesControllerSpec extends ControllerSpecBase:

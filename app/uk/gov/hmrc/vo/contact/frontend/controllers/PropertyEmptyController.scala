@@ -16,13 +16,12 @@
 
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
+import jakarta.inject.Inject
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.{DataRequiredAction, DataRetrievalAction}
 import uk.gov.hmrc.vo.contact.frontend.views.html.{businessRatesPropertyEmpty, councilTaxPropertyEmpty}
-
-import jakarta.inject.Inject
 
 class PropertyEmptyController @Inject() (
   override val messagesApi: MessagesApi,

@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.vo.contact.frontend.connectors
 
+import jakarta.inject.{Inject, Singleton}
 import play.api.Logging
 import play.api.http.Status.{ACCEPTED, OK}
 import play.api.i18n.Messages
@@ -29,7 +30,6 @@ import uk.gov.hmrc.vo.contact.frontend.models.requests.DataRequest
 import uk.gov.hmrc.vo.contact.frontend.models.{Contact, ContactWithEnMessage}
 import uk.gov.hmrc.vo.service.conversion.DateConversion.*
 
-import jakarta.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 import scala.language.implicitConversions
 

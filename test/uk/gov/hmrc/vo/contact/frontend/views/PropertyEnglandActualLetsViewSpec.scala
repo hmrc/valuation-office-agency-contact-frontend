@@ -20,7 +20,7 @@ import play.api.data.Form
 import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.forms.PropertyEnglandActualLetsForm
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{propertyEnglandActualLets => property_england_actual_lets}
+import uk.gov.hmrc.vo.contact.frontend.views.html.propertyEnglandActualLets as property_england_actual_lets
 
 class PropertyEnglandActualLetsViewSpec extends ViewBehaviours:
 

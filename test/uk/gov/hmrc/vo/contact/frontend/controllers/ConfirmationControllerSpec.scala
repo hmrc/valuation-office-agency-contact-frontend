@@ -17,25 +17,23 @@
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
 import play.api.libs.json.{JsString, Json}
-import play.api.test.Helpers._
+import play.api.mvc.Call
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.vo.contact.frontend.FakeNavigator
 import uk.gov.hmrc.vo.contact.frontend.connectors.{EmailConnector, LightweightContactEventsConnector}
 import uk.gov.hmrc.vo.contact.frontend.controllers.ConfirmationController.{enquiryKey, whatHappensNextMessages}
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.{DataRequiredActionImpl, DataRetrievalAction, FakeDataRetrievalAction}
-import uk.gov.hmrc.vo.contact.frontend.forms.SatisfactionSurveyForm
 import uk.gov.hmrc.vo.contact.frontend.identifiers.*
 import uk.gov.hmrc.vo.contact.frontend.models.*
 import uk.gov.hmrc.vo.contact.frontend.utils.{MessageControllerComponentsHelpers, UserAnswers}
 import uk.gov.hmrc.vo.contact.frontend.viewmodels.{AnswerRow, AnswerSection}
+import uk.gov.hmrc.vo.contact.frontend.views.html
+import uk.gov.hmrc.vo.contact.frontend.views.html.{error, confirmation as Confirmation}
 import uk.gov.hmrc.vo.contact.frontend.views.html.error.internal_server_error
-import uk.gov.hmrc.vo.contact.frontend.views.html.{confirmation => Confirmation}
 
 import scala.concurrent.Future
 import scala.util.Success
-import play.api.mvc.Call
-import uk.gov.hmrc.vo.contact.frontend.views.html
-import uk.gov.hmrc.vo.contact.frontend.views.html.error
 
 class ConfirmationControllerSpec extends ControllerSpecBase:
 
@@ -125,7 +123,7 @@ class ConfirmationControllerSpec extends ControllerSpecBase:
 
       status(result) shouldBe OK
 
-      contentAsString(result) shouldBe confirmation(contact, answerSectionNew, whatHappensNew, SatisfactionSurveyForm.apply())(
+      contentAsString(result) shouldBe confirmation(contact, answerSectionNew, whatHappensNew)(
         using getRequest,
         messages
       ).toString
@@ -156,7 +154,7 @@ class ConfirmationControllerSpec extends ControllerSpecBase:
 
       status(result) shouldBe OK
 
-      contentAsString(result) shouldBe confirmation(contact, answerSectionExisting, whatHappensExisting, SatisfactionSurveyForm.apply())(
+      contentAsString(result) shouldBe confirmation(contact, answerSectionExisting, whatHappensExisting)(
         using getRequest,
         messages
       ).toString
@@ -186,7 +184,7 @@ class ConfirmationControllerSpec extends ControllerSpecBase:
 
       status(result) shouldBe OK
 
-      contentAsString(result) shouldBe confirmation(contact, answerSectionNew, whatHappensNew, SatisfactionSurveyForm.apply())(
+      contentAsString(result) shouldBe confirmation(contact, answerSectionNew, whatHappensNew)(
         using getRequest,
         messages
       ).toString
@@ -238,8 +236,6 @@ class ConfirmationControllerSpec extends ControllerSpecBase:
       val result = enquiryKey(mockUserAnswers)
       result shouldBe Left("Unknown enquiry category in enquiry key")
     }
-
-    "populate the satisfaction survey view correctly on a GET" in {}
 
     "return 500 and the error view for a GET with unknown or wrong enquiry type" in {
       val contactDetails        = ContactDetails("a", "c", "e")

@@ -16,11 +16,11 @@
 
 package uk.gov.hmrc.vo.contact.frontend.views
 
+import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.vo.contact.frontend.forms.CouncilTaxBusinessEnquiryForm
 import uk.gov.hmrc.vo.contact.frontend.models.NormalMode
 import uk.gov.hmrc.vo.contact.frontend.views.behaviours.ViewBehaviours
-import uk.gov.hmrc.vo.contact.frontend.views.html.{councilTaxBusinessEnquiry => council_tax_business_enquiry}
-import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.vo.contact.frontend.views.html.councilTaxBusinessEnquiry as council_tax_business_enquiry
 
 class CouncilTaxBusinessEnquiryViewSpec extends ViewBehaviours:
 

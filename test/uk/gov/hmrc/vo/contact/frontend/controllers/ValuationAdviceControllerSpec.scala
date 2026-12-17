@@ -18,8 +18,8 @@ package uk.gov.hmrc.vo.contact.frontend.controllers
 
 import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
-import uk.gov.hmrc.vo.contact.frontend.views.html.{valuationAdvice => valuation_advice}
 import uk.gov.hmrc.vo.contact.frontend.views.html
+import uk.gov.hmrc.vo.contact.frontend.views.html.valuationAdvice as valuation_advice
 
 class ValuationAdviceControllerSpec extends ControllerSpecBase:
 
