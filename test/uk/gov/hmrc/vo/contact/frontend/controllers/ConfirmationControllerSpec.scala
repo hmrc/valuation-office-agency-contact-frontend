@@ -29,8 +29,8 @@ import uk.gov.hmrc.vo.contact.frontend.models.*
 import uk.gov.hmrc.vo.contact.frontend.utils.{MessageControllerComponentsHelpers, UserAnswers}
 import uk.gov.hmrc.vo.contact.frontend.viewmodels.{AnswerRow, AnswerSection}
 import uk.gov.hmrc.vo.contact.frontend.views.html
-import uk.gov.hmrc.vo.contact.frontend.views.html.{error, confirmation as Confirmation}
 import uk.gov.hmrc.vo.contact.frontend.views.html.error.internal_server_error
+import uk.gov.hmrc.vo.contact.frontend.views.html.{error, confirmation as Confirmation}
 
 import scala.concurrent.Future
 import scala.util.Success

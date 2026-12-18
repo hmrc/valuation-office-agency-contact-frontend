@@ -11,6 +11,12 @@ object AppDependencies {
   private val voTestVersion = "0.10.0"
 
   private val compile = Seq(
+    // Temporary for VOA-3704 ContactForms: Resolve newly identified vulnerability findings
+    // to fix bootstrap-frontend-play-30
+    "com.rabbitmq" % "amqp-client"      % "5.38.0",
+    "io.netty"     % "netty-codec-base" % "4.2.22.Final",
+    "io.netty"     % "netty-handler"    % "4.2.22.Final",
+
     "uk.gov.hmrc"       %% "bootstrap-frontend-play-30" % bootstrapVersion,
     "uk.gov.hmrc"       %% "play-frontend-hmrc-play-30" % playFrontendHmrc,
     "uk.gov.hmrc"       %% "vo-frontend-service"        % voServiceVersion,
