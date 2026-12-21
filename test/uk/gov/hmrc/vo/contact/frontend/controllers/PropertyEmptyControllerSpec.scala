@@ -20,13 +20,12 @@ import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.{DataRequiredActionImpl, DataRetrievalAction}
 import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
 import uk.gov.hmrc.vo.contact.frontend.views.html
-import uk.gov.hmrc.vo.contact.frontend.views.html.councilTaxPropertyEmpty as council_tax_property_empty
-import uk.gov.hmrc.vo.contact.frontend.views.html.{councilTaxPropertyEmpty, businessRatesPropertyEmpty as business_rates_property_empty}
+import uk.gov.hmrc.vo.contact.frontend.views.html.{businessRatesPropertyEmpty, councilTaxPropertyEmpty}
 
 class PropertyEmptyControllerSpec extends ControllerSpecBase:
 
-  def councilPropertyEmpty: councilTaxPropertyEmpty               = inject[council_tax_property_empty]
-  def businessRatesPropertyEmpty: html.businessRatesPropertyEmpty = inject[business_rates_property_empty]
+  def councilPropertyEmpty: councilTaxPropertyEmpty               = inject[councilTaxPropertyEmpty]
+  def businessRatesPropertyEmpty: html.businessRatesPropertyEmpty = inject[businessRatesPropertyEmpty]
 
   def controller(dataRetrievalAction: DataRetrievalAction = getEmptyCacheMap) =
     PropertyEmptyController(

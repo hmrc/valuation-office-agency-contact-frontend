@@ -30,7 +30,7 @@ import uk.gov.hmrc.vo.contact.frontend.utils.{MessageControllerComponentsHelpers
 import uk.gov.hmrc.vo.contact.frontend.viewmodels.{AnswerRow, AnswerSection}
 import uk.gov.hmrc.vo.contact.frontend.views.html
 import uk.gov.hmrc.vo.contact.frontend.views.html.error.internal_server_error
-import uk.gov.hmrc.vo.contact.frontend.views.html.{error, confirmation as Confirmation}
+import uk.gov.hmrc.vo.contact.frontend.views.html.{confirmation, error}
 
 import scala.concurrent.Future
 import scala.util.Success
@@ -67,7 +67,7 @@ class ConfirmationControllerSpec extends ControllerSpecBase:
 
   def onwardRoute: Call = routes.EnquiryCategoryController.onPageLoad(NormalMode)
 
-  def confirmation: html.confirmation                  = inject[Confirmation]
+  def confirmation: html.confirmation                  = inject[confirmation]
   def internalServerError: error.internal_server_error = inject[internal_server_error]
 
   def controller(dataRetrievalAction: DataRetrievalAction = getEmptyCacheMap) =

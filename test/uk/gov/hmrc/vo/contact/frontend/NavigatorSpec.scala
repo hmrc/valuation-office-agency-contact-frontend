@@ -30,6 +30,28 @@ class NavigatorSpec extends BaseAppSpec:
 
   val mockUserAnswers: UserAnswers = mock[UserAnswers]
 
+  private val validContactDetails  = ContactDetails("First", "test@email.com", "0208382737288")
+  private val validPropertyAddress = PropertyAddress("1", Some("Street"), "Town", Some("Some county"), "AA11AA")
+  private val validTellUsMore      = TellUsMore("Hello")
+
+  private def userAnswers(
+    enquiryCategory: String = "",
+    fairRentOption: String = "",
+    existingEnquiryCategory: Option[String] = None,
+    contactReason: Option[String] = None
+  ): FakeUserAnswers =
+    FakeUserAnswers(
+      validContactDetails,
+      enquiryCategory,
+      "",
+      "",
+      fairRentOption,
+      validPropertyAddress,
+      validTellUsMore,
+      ee = existingEnquiryCategory,
+      cr = contactReason
+    )
+
   "Navigator" when {
 
     "in Normal mode" should {
@@ -868,6 +890,93 @@ class NavigatorSpec extends BaseAppSpec:
       "return a function that goes to the contact details when an enquiry category for business rates has been selected and business_rates_other option selected" in {
         when(mockUserAnswers.businessRatesSubcategory) `thenReturn` Some("business_rates_other")
         navigator.nextPage(TellUsMoreId, NormalMode).apply(mockUserAnswers) shouldBe routes.ContactDetailsController.onPageLoad(NormalMode)
+      }
+
+      "route housing benefit property addresses to check your answers" in {
+        navigator.nextPage(PropertyAddressId, NormalMode).apply(
+          userAnswers(enquiryCategory = "housing_benefit", contactReason = Some("new_enquiry"))
+        ) shouldBe routes.CheckYourAnswersController.onPageLoad()
+      }
+
+      "route fair rent property addresses to check your answers for every enquiry option" in
+        Seq("submit_new_application", "check_fair_rent_register", "other_request").foreach { option =>
+          navigator.nextPage(PropertyAddressId, NormalMode).apply(
+            userAnswers(enquiryCategory = "fair_rent", fairRentOption = option, contactReason = Some("new_enquiry"))
+          ) shouldBe routes.CheckYourAnswersController.onPageLoad()
+        }
+
+      "route fair rent enquiry categories to the fair rent enquiry page" in {
+        navigator.nextPage(EnquiryCategoryId, NormalMode).apply(userAnswers(enquiryCategory = "fair_rent")) shouldBe
+          routes.FairRentEnquiryController.onPageLoad
+      }
+
+      "route each fair rent enquiry option from tell us more to contact details" in
+        Seq("submit_new_application", "check_fair_rent_register", "other_request").foreach { option =>
+          navigator.nextPage(TellUsMoreId, NormalMode).apply(userAnswers(fairRentOption = option)) shouldBe
+            routes.ContactDetailsController.onPageLoad(NormalMode)
+        }
+
+      "route each fair rent enquiry selection to its next page" in {
+        navigator.nextPage(FairRentEnquiryId, NormalMode).apply(userAnswers(fairRentOption = "submit_new_application"))   shouldBe
+          routes.FairRentEnquiryController.onFairRentEnquiryNew
+        navigator.nextPage(FairRentEnquiryId, NormalMode).apply(userAnswers(fairRentOption = "check_fair_rent_register")) shouldBe
+          routes.FairRentEnquiryController.onFairRentEnquiryCheck
+        navigator.nextPage(FairRentEnquiryId, NormalMode).apply(userAnswers(fairRentOption = "other_request"))            shouldBe
+          routes.TellUsMoreController.onPageLoad(NormalMode)
+        an[RuntimeException]                                                                                                should be thrownBy navigator.nextPage(FairRentEnquiryId, NormalMode).apply(userAnswers())
+      }
+
+      "route small council tax business enquiries with business rates from home" in {
+        when(mockUserAnswers.councilTaxBusinessEnquiry) `thenReturn` Some("small_property")
+        when(mockUserAnswers.businessRatesSubcategory) `thenReturn` Some("business_rates_from_home")
+
+        navigator.nextPage(CouncilTaxBusinessEnquiryId, NormalMode).apply(mockUserAnswers) shouldBe
+          routes.CouncilTaxBusinessController.onSmallPartUsedBusinessRatesPageLoad()
+      }
+
+      "route actual England lets answers and reject an unselected answer" in {
+        when(mockUserAnswers.propertyEnglandActualLetsEnquiry) `thenReturn` Some("yes")
+        navigator.nextPage(PropertyEnglandActualLetsId, NormalMode).apply(mockUserAnswers) shouldBe
+          routes.BusinessRatesSelfCateringController.onEngLetsPageLoad
+
+        when(mockUserAnswers.propertyEnglandActualLetsEnquiry) `thenReturn` Some("no")
+        navigator.nextPage(PropertyEnglandActualLetsId, NormalMode).apply(mockUserAnswers) shouldBe
+          routes.PropertyEnglandLetsNoActionController.onPageLoad
+
+        when(mockUserAnswers.propertyEnglandActualLetsEnquiry) `thenReturn` None
+        an[RuntimeException] should be thrownBy navigator.nextPage(PropertyEnglandActualLetsId, NormalMode).apply(mockUserAnswers)
+      }
+
+      "reject confirmation when contact details cannot be assembled" in {
+        val answers = UserAnswers(CacheMap("", Map.empty))
+
+        an[RuntimeException] should be thrownBy navigator.nextPage(CheckYourAnswersId, NormalMode).apply(answers)
+      }
+
+      "reject confirmation when both enquiry categories are set" in {
+        an[RuntimeException] should be thrownBy navigator
+          .nextPage(CheckYourAnswersId, NormalMode)
+          .apply(userAnswers(enquiryCategory = "council_tax", existingEnquiryCategory = Some("council_tax")))
+      }
+
+      "reject an unknown confirmation enquiry category" in {
+        when(mockUserAnswers.contact()) `thenReturn` Right(
+          Contact(validContactDetails, validPropertyAddress, "unknown", "unknown", "Hello")
+        )
+        when(mockUserAnswers.enquiryCategory) `thenReturn` Some("unknown")
+        when(mockUserAnswers.existingEnquiryCategory) `thenReturn` None
+
+        an[RuntimeException] should be thrownBy navigator.nextPage(CheckYourAnswersId, NormalMode).apply(mockUserAnswers)
+      }
+
+      "reject a missing confirmation enquiry category" in {
+        when(mockUserAnswers.contact()) `thenReturn` Right(
+          Contact(validContactDetails, validPropertyAddress, "council_tax", "subcategory", "Hello")
+        )
+        when(mockUserAnswers.enquiryCategory).thenReturn(Some("council_tax"), None)
+        when(mockUserAnswers.existingEnquiryCategory) `thenReturn` None
+
+        an[RuntimeException] should be thrownBy navigator.nextPage(CheckYourAnswersId, NormalMode).apply(mockUserAnswers)
       }
 
     }

@@ -13,7 +13,7 @@ object AppDependencies {
   private val compile = Seq(
     // Temporary for VOA-3704 ContactForms: Resolve newly identified vulnerability findings
     // to fix bootstrap-frontend-play-30
-    "com.rabbitmq" % "amqp-client"      % "5.38.0",
+    "com.rabbitmq" % "amqp-client"      % "5.39.0",
     "io.netty"     % "netty-codec-base" % "4.2.22.Final",
     "io.netty"     % "netty-handler"    % "4.2.22.Final",
 
