@@ -89,6 +89,7 @@ class LightweightContactEventsConnectorSpec extends BaseAppSpec:
       "return a 200 status when the send method is successful using contactModel" in {
         val connector = LightweightContactEventsConnector(httpClientMock(method = POST, responseBody = "{}"), auditService, servicesConfig, messagesApi)
         val result    = connector.send(contactModel, userAnswers)(using HeaderCarrier()).futureValue
+
         result.isSuccess shouldBe true
         result.get       shouldBe OK
       }
@@ -112,6 +113,7 @@ class LightweightContactEventsConnectorSpec extends BaseAppSpec:
       "return a 200 status when the send method is successful using alternativeContactModel" in {
         val connector = LightweightContactEventsConnector(httpClientMock(method = POST, responseBody = "{}"), auditService, servicesConfig, messagesApi)
         val result    = connector.send(alternativeContactModel, userAnswers)(using HeaderCarrier()).futureValue
+
         result.isSuccess shouldBe true
         result.get       shouldBe OK
       }
@@ -120,7 +122,9 @@ class LightweightContactEventsConnectorSpec extends BaseAppSpec:
         val connector =
           LightweightContactEventsConnector(httpClientMock(method = POST, responseBody = "{}", responseStatus = 500), auditService, servicesConfig, messagesApi)
         val result    = connector.send(contactModel, userAnswers)(using HeaderCarrier()).futureValue
+
         result.isFailure shouldBe true
+
         val e = result.failed.get
         e            shouldBe a[RuntimeException]
         e.getMessage shouldBe "Received status of 500 from upstream service"
@@ -130,7 +134,21 @@ class LightweightContactEventsConnectorSpec extends BaseAppSpec:
         val connector =
           LightweightContactEventsConnector(httpClientMock(method = POST, responseBody = "{}", responseStatus = 500), auditService, servicesConfig, messagesApi)
         val result    = connector.send(contactModel, userAnswers)(using HeaderCarrier()).futureValue
+
         result.isFailure shouldBe true
+      }
+
+      "return a failure when the backend request fails" in {
+        val connector = LightweightContactEventsConnector(
+          httpClientFailedMock(method = POST, returnFailure = RuntimeException("connection failed")),
+          auditService,
+          servicesConfig,
+          messagesApi
+        )
+
+        val result = connector.send(contactModel, userAnswers)(using HeaderCarrier()).futureValue
+
+        result.failed.get.getMessage shouldBe "Received exception connection failed from upstream service"
       }
     }
   }
