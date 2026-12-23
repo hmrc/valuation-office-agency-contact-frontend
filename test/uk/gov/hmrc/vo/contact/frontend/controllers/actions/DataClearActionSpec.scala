@@ -18,21 +18,31 @@ package uk.gov.hmrc.vo.contact.frontend.controllers.actions
 
 import org.scalatest.RecoverMethods
 import play.api.mvc.Request
-import play.api.test.Helpers
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.SessionKeys
 import uk.gov.hmrc.vo.contact.frontend.connectors.DataCacheConnector
 import uk.gov.hmrc.vo.contact.frontend.models.CacheMap
 import uk.gov.hmrc.vo.contact.frontend.models.requests.OptionalDataRequest
 import uk.gov.hmrc.vo.unit.test.BaseAppSpec
 
-import scala.concurrent.Future
+import scala.concurrent.{ExecutionContext, Future}
 
 class DataClearActionSpec extends BaseAppSpec with RecoverMethods:
 
-  class Harness(dataCacheConnector: DataCacheConnector) extends DataClearActionImpl(dataCacheConnector, Helpers.stubControllerComponents()):
+  class Harness(dataCacheConnector: DataCacheConnector) extends DataClearActionImpl(dataCacheConnector, stubControllerComponents()):
     def callTransform[A](request: Request[A]): Future[OptionalDataRequest[A]] = transform(request)
+    def callExecutionContext: ExecutionContext                                = executionContext
 
   "Data Clear Action" when {
+
+    "provide its parser and execution context" should {
+      "expose the default body parser and controller execution context" in {
+        val action = Harness(mock[DataCacheConnector])
+
+        action.parser               should not be null
+        action.callExecutionContext should not be null
+      }
+    }
 
     "there is no session Id in the request" should {
       "throw an exception" in {

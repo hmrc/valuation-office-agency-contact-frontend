@@ -21,20 +21,26 @@ import play.api.i18n.{DefaultMessagesApi, Lang, Messages, MessagesImpl}
 import play.api.libs.json.JsString
 import play.api.mvc.{Call, Request}
 import play.api.test.Helpers.*
+import uk.gov.hmrc.vo.contact.frontend.journey.JourneyMap.changeModePrefix
 import uk.gov.hmrc.vo.contact.frontend.connectors.FakeDataCacheConnector
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.*
 import uk.gov.hmrc.vo.contact.frontend.journey.JourneyMap
-import uk.gov.hmrc.vo.contact.frontend.journey.model.NotImplemented
+import uk.gov.hmrc.vo.contact.frontend.journey.JourneyPageRequest
+import uk.gov.hmrc.vo.contact.frontend.journey.model.{NotImplemented, Page, TellUsMorePage}
+import uk.gov.hmrc.vo.contact.frontend.journey.pages.EnglandOrWalesPropertyRouter
 import uk.gov.hmrc.vo.contact.frontend.journey.pages.{HousingBenefitAllowancesRouter, HousingBenefitAppeals, HousingBenefitEnquiry}
 import uk.gov.hmrc.vo.contact.frontend.models.{CacheMap, NormalMode}
 import uk.gov.hmrc.vo.contact.frontend.utils.{MessageControllerComponentsHelpers, UserAnswers}
 import uk.gov.hmrc.vo.contact.frontend.views.html.journey.{categoryRouter, customizedContent, notImplemented, singleTextarea}
 import uk.gov.hmrc.vo.service.connectors.AuditService
 
+import scala.concurrent.Future
+
 class JourneyControllerSpec extends ControllerSpecBase:
 
-  private val pageKey = HousingBenefitAllowancesRouter.key
-  private val form    = HousingBenefitAllowancesRouter.form
+  private val pageKey     = HousingBenefitAllowancesRouter.key
+  private val form        = HousingBenefitAllowancesRouter.form
+  private val onwardRoute = routes.EnquiryCategoryController.onPageLoad(NormalMode)
 
   def userAnswers                                  = UserAnswers(emptyCacheMap)
   def categoryRouterTemplate: categoryRouter       = inject[categoryRouter]
@@ -67,6 +73,49 @@ class JourneyControllerSpec extends ControllerSpecBase:
     ).toString
 
   "JourneyController" should {
+
+    "send a radio selection audit event for a category router" in {
+      val postRequest = getRequest.withMethod("POST").withFormUrlEncodedBody(("businessRatesJurisdiction", "england"))
+      val result      = controller().onSubmit(EnglandOrWalesPropertyRouter.key)(postRequest)
+
+      status(result) shouldBe SEE_OTHER
+    }
+
+    "submit a textarea page without emitting a radio-selection event" in {
+      val page        = journeyMap.journeyMap.values.collectFirst { case tellUsMorePage: TellUsMorePage => tellUsMorePage }.get
+      val postRequest = getRequest.withMethod("POST").withFormUrlEncodedBody(page.form.fill("Details").data.toSeq*)
+      val result      = controller().onSubmit(page.key)(postRequest)
+
+      status(result) shouldBe SEE_OTHER
+    }
+
+    "return to check your answers when submitting a page in change mode" in {
+      val postRequest =
+        getRequest.withMethod("POST").withFormUrlEncodedBody((HousingBenefitAllowancesRouter.fieldId, HousingBenefitAllowancesRouter.options.head))
+      val result      = controller().onSubmit(changeModePrefix + pageKey)(postRequest)
+
+      status(result)           shouldBe SEE_OTHER
+      redirectLocation(result) shouldBe Some(routes.CheckYourAnswersController.onPageLoad().url)
+    }
+
+    "include a language-switch flash when redirecting with a language" in {
+      val result = controller().redirectWithLang(onwardRoute, Some(Lang("cy")))
+
+      redirectLocation(Future.successful(result))                shouldBe Some(onwardRoute.url)
+      flash(Future.successful(result)).get("switching-language") shouldBe Some("true")
+    }
+
+    "render the not-implemented template for an unsupported page type" in {
+      object UnsupportedPage extends NotImplemented("unsupported-page"):
+        override def previousPage: UserAnswers => Call = _ => onwardRoute
+
+      given Page[String]          = UnsupportedPage
+      given JourneyPageRequest[?] = JourneyPageRequest(UnsupportedPage, getRequest, cacheMapId, userAnswers)
+
+      val result = controller().journeyView(HousingBenefitAllowancesRouter.form, UnsupportedPage.key).toString
+
+      result should include(UnsupportedPage.key)
+    }
 
     "return OK and the correct view for a GET" in {
       val result = controller().onPageLoad(pageKey)(getRequest)

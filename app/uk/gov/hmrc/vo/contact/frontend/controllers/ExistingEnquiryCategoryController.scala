@@ -81,7 +81,7 @@ class ExistingEnquiryCategoryController @Inject() (
     Redirect(routes.EnquiryCategoryController.onPageLoad(NormalMode))
   }
 
-  private def saveSubCategoryInCache(subcategory: String, sessionId: String) =
+  private[controllers] def saveSubCategoryInCache(subcategory: String, sessionId: String) =
     subcategory match
       case "council_tax"     => dataCacheConnector.save[String](sessionId, CouncilTaxSubcategoryId.toString, subcategory)
       case "business_rates"  => dataCacheConnector.save[String](sessionId, BusinessRatesSubcategoryId.toString, subcategory)

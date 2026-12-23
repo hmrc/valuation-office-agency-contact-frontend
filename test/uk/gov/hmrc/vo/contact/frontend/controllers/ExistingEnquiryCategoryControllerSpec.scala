@@ -21,7 +21,7 @@ import play.api.libs.json.JsString
 import play.api.mvc.Call
 import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.FakeNavigator
-import uk.gov.hmrc.vo.contact.frontend.connectors.FakeDataCacheConnector
+import uk.gov.hmrc.vo.contact.frontend.connectors.{DataCacheConnector, FakeDataCacheConnector}
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.*
 import uk.gov.hmrc.vo.contact.frontend.forms.{ContactReasonForm, ExistingEnquiryCategoryForm}
 import uk.gov.hmrc.vo.contact.frontend.identifiers.{ContactReasonId, ExistingEnquiryCategoryId}
@@ -39,11 +39,11 @@ class ExistingEnquiryCategoryControllerSpec extends ControllerSpecBase:
   def contactReasonRoute: Call = routes.ContactReasonController.onPageLoad
   def enquiryDateRoute: Call   = routes.EnquiryDateController.onPageLoad
 
-  def controller(dataRetrievalAction: DataRetrievalAction = getEmptyCacheMap) =
+  def controller(dataRetrievalAction: DataRetrievalAction = getEmptyCacheMap, connector: DataCacheConnector = FakeDataCacheConnector) =
     ExistingEnquiryCategoryController(
       messagesApi,
       auditService,
-      FakeDataCacheConnector,
+      connector,
       FakeNavigator(desiredRoute = contactReasonRoute),
       dataRetrievalAction,
       DataRequiredActionImpl(ec),
@@ -168,5 +168,27 @@ class ExistingEnquiryCategoryControllerSpec extends ControllerSpecBase:
 
       status(result)           shouldBe SEE_OTHER
       redirectLocation(result) shouldBe Some(contactReasonRoute.url)
+    }
+
+    "return a Bad Request when invalid data is submitted" in {
+      val postRequest = getRequest.withMethod("POST").withFormUrlEncodedBody(("value", "invalid"))
+
+      status(controller().onSubmit(NormalMode)(postRequest)) shouldBe BAD_REQUEST
+    }
+
+    "redirect to the enquiry category page from the legacy route" in {
+      val result = controller().redirect()(getRequest)
+
+      status(result)           shouldBe SEE_OTHER
+      redirectLocation(result) shouldBe Some(routes.EnquiryCategoryController.onPageLoad(NormalMode).url)
+    }
+
+    "ignore an unknown subcategory when saving" in {
+      val connector = mock[DataCacheConnector]
+
+      whenReady(controller(connector = connector).saveSubCategoryInCache("unknown", cacheMapId)) { result =>
+        result shouldBe (())
+      }
+      verifyNoInteractions(connector)
     }
   }

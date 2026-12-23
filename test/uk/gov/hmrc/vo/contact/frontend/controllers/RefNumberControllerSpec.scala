@@ -26,7 +26,8 @@ import uk.gov.hmrc.vo.contact.frontend.controllers.actions.*
 import uk.gov.hmrc.vo.contact.frontend.forms.RefNumberForm
 import uk.gov.hmrc.vo.contact.frontend.identifiers.RefNumberId
 import uk.gov.hmrc.vo.contact.frontend.models.{CacheMap, NormalMode}
-import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
+import uk.gov.hmrc.vo.contact.frontend.models.requests.DataRequest
+import uk.gov.hmrc.vo.contact.frontend.utils.{MessageControllerComponentsHelpers, UserAnswers}
 import uk.gov.hmrc.vo.contact.frontend.views.html
 import uk.gov.hmrc.vo.contact.frontend.views.html.refNumber as ref_number
 
@@ -73,6 +74,19 @@ class RefNumberControllerSpec extends ControllerSpecBase:
 
       status(result)           shouldBe SEE_OTHER
       redirectLocation(result) shouldBe Some(onwardRoute.url)
+    }
+
+    "allow the optional reference number to be omitted" in {
+      val postRequest = getRequest.withMethod("POST").withFormUrlEncodedBody()
+
+      status(controller().onSubmit(NormalMode)(postRequest)) shouldBe SEE_OTHER
+    }
+
+    "return a Bad Request when the bound reference number form has errors" in {
+      val form    = RefNumberForm().withError("value", "error")
+      val request = DataRequest(getRequest, cacheMapId, UserAnswers(emptyCacheMap))
+
+      status(controller().submitForm(form, NormalMode)(using request, messages)) shouldBe BAD_REQUEST
     }
 
   }

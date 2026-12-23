@@ -33,7 +33,7 @@ import uk.gov.hmrc.vo.contact.frontend.views.html.error.internal_server_error
 import uk.gov.hmrc.vo.contact.frontend.views.html.{confirmation, error}
 
 import scala.concurrent.Future
-import scala.util.Success
+import scala.util.{Failure, Success}
 
 class ConfirmationControllerSpec extends ControllerSpecBase:
 
@@ -95,6 +95,14 @@ class ConfirmationControllerSpec extends ControllerSpecBase:
       confirmation,
       MessageControllerComponentsHelpers.stubMessageControllerComponents
     )
+
+  private def categoryAnswers(category: Option[String] = None, existingCategory: Option[String] = None): UserAnswers =
+    val values = Seq(
+      EnquiryCategoryId.toString         -> category,
+      ExistingEnquiryCategoryId.toString -> existingCategory
+    ).flatMap { case (key, value) => value.map(key -> JsString(_)) }.toMap
+
+    UserAnswers(CacheMap(cacheMapId, values))
 
   "Confirmation Controller" should {
 
@@ -208,6 +216,15 @@ class ConfirmationControllerSpec extends ControllerSpecBase:
         val isBusinessRatesSelection = result.toOption.get.startsWith("businessRatesSubcategory")
         isBusinessRatesSelection shouldBe true
       }
+
+    "return enquiry keys for fair-rent and existing enquiry categories" in {
+      enquiryKey(categoryAnswers(category = Some("fair_rent")))               shouldBe Right("fairRents")
+      enquiryKey(categoryAnswers(existingCategory = Some("council_tax")))     shouldBe Right("councilTaxSubcategory")
+      enquiryKey(categoryAnswers(existingCategory = Some("business_rates")))  shouldBe Right("businessRatesSubcategory")
+      enquiryKey(categoryAnswers(existingCategory = Some("housing_benefit"))) shouldBe Right("housingBenefitSubcategory")
+      enquiryKey(categoryAnswers(existingCategory = Some("fair_rent")))       shouldBe Right("fairRents")
+      enquiryKey(categoryAnswers(existingCategory = Some("other")))           shouldBe Right("other")
+    }
 
     "The enquiry key function produces a string with a councilTaxSubcategory key when the enquiry category is council_tax" +
       " and the council_tax_band has been selected" in {
@@ -325,6 +342,41 @@ class ConfirmationControllerSpec extends ControllerSpecBase:
       val result = controller(getRelevantData).onPageLoadSendEmail()(getRequest)
 
       status(result) shouldBe SEE_OTHER
+    }
+
+    "fail when sending an email without contact details" in {
+      val result = controller(FakeDataRetrievalAction(Some(CacheMap(cacheMapId, Map.empty)))).onPageLoadSendEmail()(getRequest)
+
+      intercept[Exception](status(result))
+    }
+
+    "fail when email confirmation is requested for an unsupported enquiry category" in {
+      val validData = Map(
+        EnquiryCategoryId.toString -> JsString("other"),
+        ContactDetailsId.toString  -> Json.toJson(ContactDetails("a", "c", "e")),
+        PropertyAddressId.toString -> Json.toJson(PropertyAddress("a", None, "c", None, "f")),
+        TellUsMoreId.toString      -> Json.toJson(TellUsMore("Details"))
+      )
+      when(mockConnector.send(any[Contact], any[UserAnswers])(using any[HeaderCarrier]))
+        .thenReturn(Future.successful(Success(OK)))
+      val result    = controller(FakeDataRetrievalAction(Some(CacheMap(cacheMapId, validData)))).onPageLoadSendEmail()(getRequest)
+
+      intercept[Exception](status(result))
+    }
+
+    "fail when the contact-events service returns a failure" in {
+      val validData = Map(
+        EnquiryCategoryId.toString       -> JsString("council_tax"),
+        CouncilTaxSubcategoryId.toString -> JsString("council_tax_property_demolished"),
+        ContactDetailsId.toString        -> Json.toJson(ContactDetails("a", "c", "e")),
+        PropertyAddressId.toString       -> Json.toJson(PropertyAddress("a", None, "c", None, "f")),
+        TellUsMoreId.toString            -> Json.toJson(TellUsMore("Details"))
+      )
+      when(mockConnector.send(any[Contact], any[UserAnswers])(using any[HeaderCarrier]))
+        .thenReturn(Future.successful(Failure(RuntimeException("send failed"))))
+      val result    = controller(FakeDataRetrievalAction(Some(CacheMap(cacheMapId, validData)))).onPageLoadSendEmail()(getRequest)
+
+      intercept[Exception](status(result))
     }
 
     "will return correct messages if a new enquiry" in {

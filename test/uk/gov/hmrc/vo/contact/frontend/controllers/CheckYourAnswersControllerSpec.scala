@@ -57,7 +57,58 @@ class CheckYourAnswersControllerSpec extends ControllerSpecBase:
       MessageControllerComponentsHelpers.stubMessageControllerComponents
     )
 
+  private def answers(
+    contactReason: Option[String] = None,
+    enquiryCategory: Option[String] = None,
+    councilTaxSubcategory: Option[String] = None,
+    businessRatesSubcategory: Option[String] = None,
+    fairRentEnquiry: Option[String] = None
+  ): UserAnswers =
+    val values = Seq(
+      ContactReasonId.toString            -> contactReason,
+      EnquiryCategoryId.toString          -> enquiryCategory,
+      CouncilTaxSubcategoryId.toString    -> councilTaxSubcategory,
+      BusinessRatesSubcategoryId.toString -> businessRatesSubcategory,
+      FairRentEnquiryId.toString          -> fairRentEnquiry
+    ).flatMap { case (key, value) => value.map(key -> JsString(_)) }.toMap
+
+    UserAnswers(CacheMap(cacheMapId, values))
+
   "Check Your Answers Controller" should {
+
+    "provide its configured execution context" in {
+      controller().given_ExecutionContext should not be null
+    }
+
+    "navigate to the confirmation email page" in {
+      val result = controller().goToConfirmationPage()(getRequest)
+
+      status(result)           shouldBe SEE_OTHER
+      redirectLocation(result) shouldBe Some(routes.ConfirmationController.onPageLoadSendEmail().url)
+    }
+
+    "fail when no enquiry has been selected" in {
+      val answers = FakeDataRetrievalAction(Some(CacheMap(cacheMapId, Map(ContactReasonId.toString -> JsString("new_enquiry")))))
+      val result  = controller(answers).onPageLoad()(getRequest)
+
+      intercept[Exception](status(result))
+    }
+
+    "build an answer section for each fair rent enquiry" in
+      Seq("submit_new_application", "check_fair_rent_register", "other_request").foreach { enquiry =>
+        controller().userAnswersSectionBuilder(answers(enquiryCategory = Some("fair_rent"), fairRentEnquiry = Some(enquiry))).isDefined shouldBe true
+      }
+
+    "select back links for existing and fair rent enquiries" in {
+      val addressRoute = routes.PropertyAddressController.onPageLoad(NormalMode).url
+
+      controller().enquiryBackLink(answers(contactReason = Some("new_enquiry"), fairRentEnquiry = Some("submit_new_application")))        shouldBe addressRoute
+      controller().enquiryBackLink(answers(contactReason = Some("new_enquiry"), fairRentEnquiry = Some("check_fair_rent_register")))      shouldBe addressRoute
+      controller().enquiryBackLink(answers(contactReason = Some("new_enquiry"), fairRentEnquiry = Some("other_request")))                 shouldBe addressRoute
+      controller().enquiryBackLink(answers(contactReason = Some("new_enquiry"), businessRatesSubcategory = Some("business_rates_other"))) shouldBe addressRoute
+      controller().enquiryBackLink(answers(contactReason = Some("more_details")))                                                         shouldBe routes.WhatElseController.onPageLoad.url
+      controller().enquiryBackLink(answers(contactReason = Some("update_existing")))                                                      shouldBe routes.AnythingElseTellUsController.onPageLoad.url
+    }
 
     "return 200 for a GET" in {
       val contactDetails        = ContactDetails("a", "c", "e")

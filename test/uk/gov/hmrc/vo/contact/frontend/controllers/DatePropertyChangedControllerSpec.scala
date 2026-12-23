@@ -17,19 +17,20 @@
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
 import play.api.data.Form
-import play.api.libs.json.JsString
+import play.api.libs.json.{JsString, Json}
 import play.api.mvc.Call
 import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.FakeNavigator
-import uk.gov.hmrc.vo.contact.frontend.connectors.FakeDataCacheConnector
+import uk.gov.hmrc.vo.contact.frontend.connectors.{DataCacheConnector, FakeDataCacheConnector}
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.{DataRequiredActionImpl, DataRetrievalAction, FakeDataRetrievalAction}
 import uk.gov.hmrc.vo.contact.frontend.forms.DatePropertyChangedForm.datePropertyChangedForm
-import uk.gov.hmrc.vo.contact.frontend.identifiers.CouncilTaxSubcategoryId
+import uk.gov.hmrc.vo.contact.frontend.identifiers.{BusinessRatesSubcategoryId, CouncilTaxSubcategoryId, DatePropertyChangedId}
 import uk.gov.hmrc.vo.contact.frontend.models.{CacheMap, NormalMode}
-import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
+import uk.gov.hmrc.vo.contact.frontend.utils.{MessageControllerComponentsHelpers, UserAnswers}
 import uk.gov.hmrc.vo.contact.frontend.views.html.datePropertyChanged
 
 import java.time.LocalDate
+import scala.concurrent.Future
 
 class DatePropertyChangedControllerSpec extends ControllerSpecBase:
 
@@ -39,10 +40,13 @@ class DatePropertyChangedControllerSpec extends ControllerSpecBase:
   private def routeBusiness: Call   = routes.CouncilTaxBusinessController.onPageLoad()
   private def routeAreaChange: Call = routes.CouncilTaxSubcategoryController.onPageLoad(NormalMode)
 
-  private def controllerPoorRepair(dataRetrievalAction: DataRetrievalAction = getEmptyCacheMap) =
+  private def controllerPoorRepair(
+    dataRetrievalAction: DataRetrievalAction = getEmptyCacheMap,
+    connector: DataCacheConnector = FakeDataCacheConnector
+  ) =
     DatePropertyChangedController(
       messagesApi,
-      FakeDataCacheConnector,
+      connector,
       FakeNavigator(desiredRoute = routePoorRepair),
       dataRetrievalAction,
       DataRequiredActionImpl(ec),
@@ -102,13 +106,73 @@ class DatePropertyChangedControllerSpec extends ControllerSpecBase:
       contentAsString(result) shouldBe viewAreaChangeAsString()
     }
 
+    "populate the date view when a date has already been saved" in {
+      val date    = LocalDate.of(2020, 1, 2)
+      val answers = FakeDataRetrievalAction(Some(CacheMap(
+        cacheMapId,
+        Map(
+          BusinessRatesSubcategoryId.toString -> JsString("business_rates_from_home"),
+          DatePropertyChangedId.toString      -> Json.toJson(date)
+        )
+      )))
+      val result  = controllerBusiness(answers).onPageLoad(NormalMode)(getRequest)
+
+      status(result) shouldBe OK
+    }
+
     "redirect to the next page when valid data is submitted" in {
-      val postRequest = getRequest.withFormUrlEncodedBody(("value", LocalDate.of(2021, 1, 1).toString))
+      val date        = LocalDate.of(2021, 1, 1)
+      val postRequest = getRequest.withMethod("POST").withFormUrlEncodedBody(datePropertyChangedForm.fill(Some(date)).data.toSeq*)
 
       val result = controllerPoorRepair().onSubmit(NormalMode)(postRequest)
 
       status(result)           shouldBe SEE_OTHER
       redirectLocation(result) shouldBe Some(routePoorRepair.url)
+    }
+
+    "remove a previously saved date when no date is submitted" in {
+      val postRequest = getRequest.withMethod("POST")
+      val result      = controllerPoorRepair().onSubmit(NormalMode)(postRequest)
+
+      status(result)           shouldBe SEE_OTHER
+      redirectLocation(result) shouldBe Some(routePoorRepair.url)
+    }
+
+    "use an empty cache map when the cache connector has no stored answers" in {
+      val connector = mock[DataCacheConnector]
+      when(connector.remove(cacheMapId, DatePropertyChangedId.toString)).thenReturn(Future.successful(true))
+      when(connector.fetch(cacheMapId)).thenReturn(Future.successful(None))
+
+      val result = controllerPoorRepair(connector = connector).onSubmit(NormalMode)(getRequest.withMethod("POST"))
+
+      status(result) shouldBe SEE_OTHER
+      verify(connector).fetch(cacheMapId)
+    }
+
+    "return a Bad Request when an invalid date is submitted" in {
+      val formData    = datePropertyChangedForm.fill(Some(LocalDate.of(2021, 2, 1))).data.map { case (key, value) =>
+        key -> (if key.endsWith("-day") then "not-a-day" else value)
+      }
+      val postRequest = getRequest.withMethod("POST").withFormUrlEncodedBody(formData.toSeq*)
+      val answers     = FakeDataRetrievalAction(Some(CacheMap(
+        cacheMapId,
+        Map(
+          CouncilTaxSubcategoryId.toString -> JsString("council_tax_business_uses")
+        )
+      )))
+
+      status(controllerPoorRepair(answers).onSubmit(NormalMode)(postRequest)) shouldBe BAD_REQUEST
+    }
+
+    "use the business rates subcategory routes for enquiry keys and back links" in {
+      val answersFromHome = UserAnswers(CacheMap(cacheMapId, Map(BusinessRatesSubcategoryId.toString -> JsString("business_rates_from_home"))))
+      val answersNotUsed  = UserAnswers(CacheMap(cacheMapId, Map(BusinessRatesSubcategoryId.toString -> JsString("business_rates_not_used"))))
+
+      controllerBusiness(getEmptyCacheMap).enquiryKey(answersFromHome)                      shouldBe Right("datePropertyChanged.business")
+      controllerBusiness(getEmptyCacheMap).enquiryKey(answersNotUsed)                       shouldBe Right("datePropertyChanged.notUsed")
+      controllerBusiness(getEmptyCacheMap).backLink(answersFromHome, NormalMode)            shouldBe routes.BusinessRatesSubcategoryController.onPageLoad(NormalMode).url
+      controllerBusiness(getEmptyCacheMap).backLink(answersNotUsed, NormalMode)             shouldBe routes.BusinessRatesPropertyController.onPageLoad().url
+      controllerBusiness(getEmptyCacheMap).backLink(UserAnswers(emptyCacheMap), NormalMode) shouldBe routes.EnquiryCategoryController.onPageLoad(NormalMode).url
     }
 
     "return error page if no existing data is found" in {

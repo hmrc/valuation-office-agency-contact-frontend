@@ -17,14 +17,14 @@
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
 import play.api.data.Form
-import play.api.libs.json.JsString
+import play.api.libs.json.{JsString, Json}
 import play.api.mvc.Call
 import play.api.test.Helpers.*
 import uk.gov.hmrc.vo.contact.frontend.FakeNavigator
 import uk.gov.hmrc.vo.contact.frontend.connectors.FakeDataCacheConnector
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.*
 import uk.gov.hmrc.vo.contact.frontend.forms.TellUsMoreForm
-import uk.gov.hmrc.vo.contact.frontend.identifiers.{CouncilTaxSubcategoryId, EnquiryCategoryId}
+import uk.gov.hmrc.vo.contact.frontend.identifiers.*
 import uk.gov.hmrc.vo.contact.frontend.models.*
 import uk.gov.hmrc.vo.contact.frontend.utils.{MessageControllerComponentsHelpers, UserAnswers}
 import uk.gov.hmrc.vo.contact.frontend.views.html
@@ -56,6 +56,35 @@ class TellUsMoreControllerSpec extends ControllerSpecBase:
   def viewAsString(form: Form[TellUsMore] = TellUsMoreForm(), msg: String = ""): String =
     tellUsMore(form, NormalMode, msg, backLink)(using getRequest, messages).toString
 
+  private def answers(
+    councilTax: Option[String] = None,
+    businessRates: Option[String] = None,
+    fairRent: Option[String] = None,
+    poorRepair: Option[String] = None,
+    annexe: Option[String] = None,
+    selfContained: Option[String] = None,
+    cookingAndWashing: Option[String] = None,
+    jurisdiction: Option[String] = None,
+    englandAvailable: Option[String] = None,
+    walesAvailable: Option[String] = None,
+    walesActual: Option[String] = None
+  ): UserAnswers =
+    val values = Seq(
+      CouncilTaxSubcategoryId.toString                -> councilTax,
+      BusinessRatesSubcategoryId.toString             -> businessRates,
+      FairRentEnquiryId.toString                      -> fairRent,
+      CouncilTaxPropertyPoorRepairId.toString         -> poorRepair,
+      CouncilTaxAnnexeEnquiryId.toString              -> annexe,
+      CouncilTaxAnnexeSelfContainedEnquiryId.toString -> selfContained,
+      CouncilTaxAnnexeHaveCookingId.toString          -> cookingAndWashing,
+      BusinessRatesSelfCateringId.toString            -> jurisdiction,
+      PropertyEnglandAvailableLetsId.toString         -> englandAvailable,
+      PropertyWalesAvailableLetsId.toString           -> walesAvailable,
+      PropertyWalesActualLetsId.toString              -> walesActual
+    ).flatMap { case (key, value) => value.map(key -> JsString(_)) }.toMap
+
+    UserAnswers(CacheMap(cacheMapId, values))
+
   "TellUsMore Controller" should {
 
     "return OK and the correct view for a GET" in {
@@ -64,6 +93,75 @@ class TellUsMoreControllerSpec extends ControllerSpecBase:
       val result          = controller(getRelevantData).onPageLoad(NormalMode)(getRequest)
 
       status(result) shouldBe OK
+    }
+
+    "populate the form with an existing Tell Us More answer" in {
+      val validData = Map(
+        EnquiryCategoryId.toString       -> JsString("council_tax"),
+        CouncilTaxSubcategoryId.toString -> JsString("council_tax_property_demolished"),
+        TellUsMoreId.toString            -> Json.toJson(TellUsMore("Previously answered"))
+      )
+      val result    = controller(FakeDataRetrievalAction(Some(CacheMap(cacheMapId, validData)))).onPageLoad(NormalMode)(getRequest)
+
+      status(result) shouldBe OK
+    }
+
+    "select the required error message based on earlier answers" in {
+      controller().requiredErrorMessage(answers(poorRepair = Some("poor_repair")))             shouldBe "error.tellUsMore.poorRepair.required"
+      controller().requiredErrorMessage(answers(councilTax = Some("council_tax_area_change"))) shouldBe "error.tellUsMore.areaChanged.required"
+      controller().requiredErrorMessage(UserAnswers(emptyCacheMap))                            shouldBe "error.tell_us_more.required"
+    }
+
+    "select the correct back link for all supported enquiry paths" in {
+      val changeValuation = answers(businessRates = Some("business_rates_change_valuation"), jurisdiction = Some("wales"))
+      val changes         = answers(businessRates = Some("business_rates_changes"), jurisdiction = Some("england"))
+      val demolished      = answers(businessRates = Some("business_rates_demolished"), jurisdiction = Some("wales"))
+      val cases           = Seq(
+        answers(councilTax = Some("council_tax_business_uses"))                                                                                              -> routes.DatePropertyChangedController.onPageLoad().url,
+        answers(councilTax = Some("council_tax_other"))                                                                                                      -> routes.CouncilTaxSubcategoryController.onPageLoad(NormalMode).url,
+        answers(councilTax = Some("council_tax_annexe"), annexe = Some("added"), selfContained = Some("yes"), cookingAndWashing = Some("yes"))               ->
+          routes.CouncilTaxAnnexeController.onSelfContainedPageLoad().url,
+        answers(councilTax = Some("council_tax_annexe"), annexe = Some("added"), selfContained = Some("yes"), cookingAndWashing = Some("no"))                ->
+          routes.CouncilTaxAnnexeController.onFacilitiesPageLoad().url,
+        answers(councilTax = Some("council_tax_annexe"), annexe = Some("added"), selfContained = Some("no"))                                                 ->
+          routes.CouncilTaxAnnexeController.onNotSelfContainedPageLoad().url,
+        answers(councilTax = Some("council_tax_annexe"), annexe = Some("removed"))                                                                           -> routes.CouncilTaxAnnexeController.onRemovedPageLoad().url,
+        answers(councilTax = Some("council_tax_bill"))                                                                                                       -> routes.CouncilTaxBillController.onPageLoad().url,
+        answers(councilTax = Some("council_tax_band_too_high"))                                                                                              -> routes.CouncilTaxBandTooHighController.onPageLoad().url,
+        answers(councilTax = Some("council_tax_band_for_new"))                                                                                               -> routes.CouncilTaxBandForNewController.onPageLoad().url,
+        answers(councilTax = Some("council_tax_property_empty"))                                                                                             -> routes.PropertyEmptyController.onPageLoad().url,
+        answers(councilTax = Some("council_tax_property_poor_repair"))                                                                                       -> routes.PropertyWindWaterController.onPageLoad().url,
+        answers(councilTax = Some("council_tax_property_split_merge"))                                                                                       -> routes.PropertySplitMergeController.onPageLoad().url,
+        answers(councilTax = Some("council_tax_property_demolished"))                                                                                        -> routes.PropertyDemolishedController.onPageLoad().url,
+        answers(councilTax = Some("council_tax_area_change"))                                                                                                -> routes.PropertyPermanentChangesController.onPageLoad().url,
+        changeValuation                                                                                                                                      -> uk.gov.hmrc.vo.contact.frontend.journey.pages.EnglandOrWalesPropertyRouter.nextPage(changeValuation).url,
+        answers(businessRates = Some("business_rates_from_home"))                                                                                            -> routes.DatePropertyChangedController.onPageLoad().url,
+        answers(businessRates = Some("business_rates_not_used"))                                                                                             -> routes.DatePropertyChangedController.onPageLoad().url,
+        answers(businessRates = Some("business_rates_bill"))                                                                                                 -> routes.BusinessRatesBillController.onPageLoad().url,
+        answers(businessRates = Some("business_rates_self_catering"), jurisdiction = Some("england"), englandAvailable = Some("yes"))                        ->
+          routes.BusinessRatesSelfCateringController.onEngLetsPageLoad.url,
+        answers(businessRates = Some("business_rates_self_catering"), jurisdiction = Some("england"), englandAvailable = Some("no"))                         ->
+          routes.PropertyEnglandLetsNoActionController.onPageLoad.url,
+        answers(businessRates = Some("business_rates_self_catering"), jurisdiction = Some("wales"), walesAvailable = Some("no"))                             ->
+          routes.PropertyWalesLetsNoActionController.onPageLoad.url,
+        answers(businessRates = Some("business_rates_self_catering"), jurisdiction = Some("wales"), walesAvailable = Some("yes"), walesActual = Some("yes")) ->
+          routes.BusinessRatesSelfCateringController.onWalLetsPageLoad.url,
+        answers(businessRates = Some("business_rates_self_catering"), jurisdiction = Some("wales"), walesAvailable = Some("yes"), walesActual = Some("no"))  ->
+          routes.PropertyWalesLetsNoActionController.onPageLoad.url,
+        changes                                                                                                                                              -> uk.gov.hmrc.vo.contact.frontend.journey.pages.EnglandOrWalesPropertyRouter.nextPage(changes).url,
+        demolished                                                                                                                                           -> uk.gov.hmrc.vo.contact.frontend.journey.pages.EnglandOrWalesPropertyRouter.nextPage(demolished).url,
+        answers(businessRates = Some("business_rates_valuation"))                                                                                            -> routes.BusinessRatesSubcategoryController.onValuationPageLoad.url,
+        answers(businessRates = Some("business_rates_property_empty"))                                                                                       -> routes.PropertyEmptyController.onBusinessRatesPageLoad().url,
+        answers(businessRates = Some("business_rates_other"))                                                                                                -> routes.BusinessRatesSubcategoryController.onPageLoad(NormalMode).url,
+        answers(fairRent = Some("submit_new_application"))                                                                                                   -> routes.FairRentEnquiryController.onFairRentEnquiryNew.url,
+        answers(fairRent = Some("check_fair_rent_register"))                                                                                                 -> routes.FairRentEnquiryController.onFairRentEnquiryCheck.url,
+        answers(fairRent = Some("other_request"))                                                                                                            -> routes.FairRentEnquiryController.onPageLoad.url,
+        UserAnswers(emptyCacheMap)                                                                                                                           -> routes.PropertyAddressController.onPageLoad(NormalMode).url
+      )
+
+      cases.foreach { case (userAnswers, expected) =>
+        controller().backLink(userAnswers, NormalMode) shouldBe expected
+      }
     }
 
     "The enquiry key function produces a string with a tell us more tellUsMore.business.other key when the enquiry category is business_rates" +

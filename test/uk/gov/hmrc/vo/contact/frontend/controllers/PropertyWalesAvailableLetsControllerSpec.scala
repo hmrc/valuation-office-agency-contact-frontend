@@ -24,9 +24,9 @@ import uk.gov.hmrc.vo.contact.frontend.FakeNavigator
 import uk.gov.hmrc.vo.contact.frontend.connectors.FakeDataCacheConnector
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.{DataRequiredActionImpl, DataRetrievalAction, FakeDataRetrievalAction}
 import uk.gov.hmrc.vo.contact.frontend.forms.{PropertyEnglandAvailableLetsForm, PropertyWalesAvailableLetsForm}
-import uk.gov.hmrc.vo.contact.frontend.identifiers.PropertyWalesAvailableLetsId
+import uk.gov.hmrc.vo.contact.frontend.identifiers.*
 import uk.gov.hmrc.vo.contact.frontend.models.{CacheMap, NormalMode}
-import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers.*
+import uk.gov.hmrc.vo.contact.frontend.utils.{MessageControllerComponentsHelpers, UserAnswers}
 import uk.gov.hmrc.vo.contact.frontend.views.html
 import uk.gov.hmrc.vo.contact.frontend.views.html.propertyWalesAvailableLets
 import uk.gov.hmrc.vo.contact.frontend.views.html.{propertyWalesAvailableLets as property_wales_available_lets, propertyWalesLets as wales_lets, propertyWalesLetsNoAction as property_wales_lets_no_action}
@@ -50,7 +50,7 @@ class PropertyWalesAvailableLetsControllerSpec extends ControllerSpecBase:
       dataRetrievalAction,
       DataRequiredActionImpl(ec),
       propertyWalesLets140DaysEnquiry,
-      stubMessageControllerComponents
+      MessageControllerComponentsHelpers.stubMessageControllerComponents
     )
 
   def wales140DaysBackLink: String = uk.gov.hmrc.vo.contact.frontend.controllers.routes.PropertyWalesActualLetsController.onPageLoad.url
@@ -116,4 +116,27 @@ class PropertyWalesAvailableLetsControllerSpec extends ControllerSpecBase:
       redirectLocation(result) shouldBe Some(routes.SessionExpiredController.onPageLoad.url)
     }
 
+    "link from the 140-days answer to the actual-lets question" in {
+      val answers = walesAnswers("yes", Some("no"))
+
+      controller().enquiryBackLink(answers) shouldBe Right(routes.PropertyWalesActualLetsController.onPageLoad.url)
+    }
+
+    "link from a negative 140-days answer to the same question" in {
+      controller().enquiryBackLink(walesAnswers("no", None)) shouldBe Right(routes.PropertyWalesAvailableLetsController.onPageLoad.url)
+    }
+
+    "return an error for answers outside the Wales lettings journey" in {
+      controller().enquiryBackLink(UserAnswers(emptyCacheMap)) shouldBe Left("Unknown enquiry category in enquiry key")
+    }
   }
+
+  private def walesAnswers(availableLets: String, actualLets: Option[String]): UserAnswers =
+    val answers = Map(
+      EnquiryCategoryId.toString            -> JsString("business_rates"),
+      BusinessRatesSubcategoryId.toString   -> JsString("business_rates_self_catering"),
+      BusinessRatesSelfCateringId.toString  -> JsString("wales"),
+      PropertyWalesAvailableLetsId.toString -> JsString(availableLets)
+    ) ++ actualLets.map(value => PropertyWalesActualLetsId.toString -> JsString(value))
+
+    UserAnswers(CacheMap(cacheMapId, answers))

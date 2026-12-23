@@ -64,6 +64,10 @@ class ContactDetailsControllerSpec extends ControllerSpecBase:
   def viewAsStringRefNumber(form: Form[ContactDetails] = contactDetailsForm): String =
     contactDetails(form, NormalMode, refNumberBackLink)(using getRequest, messages).toString
 
+  private def userAnswers(entries: (String, String)*): UserAnswers =
+    val values = entries.map { case (key, value) => key -> JsString(value) }.toMap
+    UserAnswers(CacheMap(cacheMapId, values))
+
   "ContactDetails Controller" should {
 
     "return OK and the correct view for a GET when Contact Reason is more_details" in {
@@ -345,6 +349,25 @@ class ContactDetailsControllerSpec extends ControllerSpecBase:
       when(mockUserAnswers.businessRatesSubcategory) `thenReturn` Some("business_rates_other")
       val result = controller().enquiryBackLink(mockUserAnswers)
       result shouldBe Left("Unknown enquiry category in enquiry key")
+    }
+
+    "return back links for update-existing and fair-rent enquiries" in {
+      val updateExisting = userAnswers(ContactReasonId.toString -> "update_existing")
+      controller().enquiryBackLink(updateExisting) shouldBe Right(refNumberBackLink)
+
+      Seq("submit_new_application", "check_fair_rent_register", "other_request").foreach { enquiry =>
+        val answers = userAnswers(
+          EnquiryCategoryId.toString -> "fair_rent",
+          FairRentEnquiryId.toString -> enquiry
+        )
+        controller().enquiryBackLink(answers) shouldBe Right(ctBackLink)
+      }
+
+      val unrecognizedCouncilTax = userAnswers(
+        EnquiryCategoryId.toString       -> "council_tax",
+        CouncilTaxSubcategoryId.toString -> "unrecognized"
+      )
+      controller().enquiryBackLink(unrecognizedCouncilTax) shouldBe Right(routes.CouncilTaxSubcategoryController.onPageLoad(NormalMode).url)
     }
 
     "return OK and the correct view for a GET when enquiry category is council_tax" in {

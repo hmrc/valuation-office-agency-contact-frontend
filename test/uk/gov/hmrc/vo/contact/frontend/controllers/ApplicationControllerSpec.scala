@@ -17,18 +17,35 @@
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
 import play.api.data.Form
+import play.api.Configuration
 import play.api.mvc.AnyContentAsEmpty
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
+import uk.gov.hmrc.vo.contact.frontend.connectors.DataCacheConnector
+import uk.gov.hmrc.vo.contact.frontend.controllers.actions.DataRetrievalAction
 import uk.gov.hmrc.vo.contact.frontend.forms.EnquiryCategoryForm
+import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
 import uk.gov.hmrc.vo.contact.frontend.views.html
 import uk.gov.hmrc.vo.contact.frontend.views.html.contactReason as contact_reason
+import uk.gov.hmrc.vo.service.connectors.AuditService
 
 class ApplicationControllerSpec extends ControllerSpecBase:
 
   def appController: Application = inject[Application]
 
   def contactReason: html.contactReason = inject[contact_reason]
+
+  private def applicationWith(configuration: Configuration): Application =
+    Application(
+      messagesApi,
+      contactReason,
+      inject[LanguageSwitchController],
+      inject[DataRetrievalAction],
+      inject[DataCacheConnector],
+      inject[AuditService],
+      configuration,
+      MessageControllerComponentsHelpers.stubMessageControllerComponents
+    )
 
   val testRequest: FakeRequest[AnyContentAsEmpty.type] = FakeRequest("GET", "/").withHeaders(("X-Session-ID", "id"))
 
@@ -46,6 +63,21 @@ class ApplicationControllerSpec extends ControllerSpecBase:
       val result = appController.logout()(testRequest)
 
       status(result) shouldBe SEE_OTHER
+    }
+
+    "redirect to the configured start page for English" in {
+      val app    = applicationWith(Configuration.from(Map("govukStartPage" -> "/english-start")))
+      val result = app.start()(testRequest)
+
+      redirectLocation(result) shouldBe Some("/english-start")
+    }
+
+    "redirect to the configured start page for Welsh" in {
+      val app     = applicationWith(Configuration.from(Map("govukStartPageWelsh" -> "/welsh-start")))
+      val request = testRequest.withHeaders("Accept-Language" -> "cy")
+      val result  = app.start()(request)
+
+      redirectLocation(result) shouldBe Some("/welsh-start")
     }
 
     "return OK and the correct welsh view for a GET" in {

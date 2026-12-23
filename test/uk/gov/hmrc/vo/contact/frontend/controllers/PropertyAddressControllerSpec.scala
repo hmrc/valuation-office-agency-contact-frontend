@@ -24,9 +24,9 @@ import uk.gov.hmrc.vo.contact.frontend.FakeNavigator
 import uk.gov.hmrc.vo.contact.frontend.connectors.FakeDataCacheConnector
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.*
 import uk.gov.hmrc.vo.contact.frontend.forms.PropertyAddressForm.propertyAddressForm
-import uk.gov.hmrc.vo.contact.frontend.identifiers.PropertyAddressId
+import uk.gov.hmrc.vo.contact.frontend.identifiers.{ContactReasonId, PropertyAddressId}
 import uk.gov.hmrc.vo.contact.frontend.models.{CacheMap, NormalMode, PropertyAddress}
-import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
+import uk.gov.hmrc.vo.contact.frontend.utils.{MessageControllerComponentsHelpers, UserAnswers}
 import uk.gov.hmrc.vo.contact.frontend.views.html
 import uk.gov.hmrc.vo.contact.frontend.views.html.propertyAddress
 
@@ -130,5 +130,15 @@ class PropertyAddressControllerSpec extends ControllerSpecBase:
 
       status(result)           shouldBe SEE_OTHER
       redirectLocation(result) shouldBe Some(onwardRoute.url)
+    }
+
+    "show the existing-address help text for an existing enquiry" in {
+      val answers = UserAnswers(CacheMap(cacheMapId, Map(ContactReasonId.toString -> play.api.libs.json.JsString("more_details"))))
+
+      controller().helpTextKey(answers) shouldBe Some("propertyAddress.existing_address")
+    }
+
+    "omit the existing-address help text for a new enquiry" in {
+      controller().helpTextKey(UserAnswers(emptyCacheMap)) shouldBe None
     }
   }

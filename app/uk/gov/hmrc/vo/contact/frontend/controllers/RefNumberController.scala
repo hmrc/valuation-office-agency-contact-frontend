@@ -17,8 +17,9 @@
 package uk.gov.hmrc.vo.contact.frontend.controllers
 
 import jakarta.inject.Inject
-import play.api.i18n.{I18nSupport, MessagesApi}
-import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
+import play.api.data.Form
+import play.api.i18n.{I18nSupport, Messages, MessagesApi}
+import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Result}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.vo.contact.frontend.Navigator
 import uk.gov.hmrc.vo.contact.frontend.connectors.DataCacheConnector
@@ -26,10 +27,11 @@ import uk.gov.hmrc.vo.contact.frontend.controllers.actions.{DataRequiredAction, 
 import uk.gov.hmrc.vo.contact.frontend.forms.RefNumberForm
 import uk.gov.hmrc.vo.contact.frontend.identifiers.RefNumberId
 import uk.gov.hmrc.vo.contact.frontend.models.Mode
+import uk.gov.hmrc.vo.contact.frontend.models.requests.DataRequest
 import uk.gov.hmrc.vo.contact.frontend.utils.UserAnswers
 import uk.gov.hmrc.vo.contact.frontend.views.html.refNumber as ref_number
 
-import scala.concurrent.ExecutionContext
+import scala.concurrent.{ExecutionContext, Future}
 
 class RefNumberController @Inject() (
   override val messagesApi: MessagesApi,
@@ -51,12 +53,14 @@ class RefNumberController @Inject() (
   }
 
   def onSubmit(mode: Mode): Action[AnyContent] = (getData andThen requireData).async {
-    implicit request =>
-      RefNumberForm().bindFromRequest().fold(
-        formWithErrors => BadRequest(refNumber(formWithErrors)),
-        value =>
-          dataCacheConnector.save[String](request.sessionId, RefNumberId.toString, value.getOrElse("")).map(cacheMap =>
-            Redirect(navigator.nextPage(RefNumberId, mode).apply(UserAnswers(cacheMap)))
-          )
-      )
+    implicit request => submitForm(RefNumberForm().bindFromRequest(), mode)
   }
+
+  private[controllers] def submitForm[A](form: Form[Option[String]], mode: Mode)(using request: DataRequest[A], messages: Messages): Future[Result] =
+    form.fold(
+      formWithErrors => Future.successful(BadRequest(refNumber(formWithErrors))),
+      value =>
+        dataCacheConnector.save[String](request.sessionId, RefNumberId.toString, value.getOrElse("")).map(cacheMap =>
+          Redirect(navigator.nextPage(RefNumberId, mode).apply(UserAnswers(cacheMap)))
+        )
+    )

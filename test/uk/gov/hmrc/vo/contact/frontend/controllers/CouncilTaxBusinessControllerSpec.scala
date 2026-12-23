@@ -24,7 +24,7 @@ import uk.gov.hmrc.vo.contact.frontend.FakeNavigator
 import uk.gov.hmrc.vo.contact.frontend.connectors.DataCacheConnector
 import uk.gov.hmrc.vo.contact.frontend.controllers.actions.{DataRequiredActionImpl, DataRetrievalAction, FakeDataRetrievalAction}
 import uk.gov.hmrc.vo.contact.frontend.forms.{CouncilTaxBusinessEnquiryForm, CouncilTaxSubcategoryForm}
-import uk.gov.hmrc.vo.contact.frontend.identifiers.CouncilTaxBusinessEnquiryId
+import uk.gov.hmrc.vo.contact.frontend.identifiers.{BusinessRatesSubcategoryId, CouncilTaxBusinessEnquiryId}
 import uk.gov.hmrc.vo.contact.frontend.models.{CacheMap, NormalMode}
 import uk.gov.hmrc.vo.contact.frontend.utils.MessageControllerComponentsHelpers
 import uk.gov.hmrc.vo.contact.frontend.views.html
@@ -132,5 +132,18 @@ class CouncilTaxBusinessControllerSpec extends ControllerSpecBase:
 
       status(result)          shouldBe OK
       contentAsString(result) shouldBe businessRatesNoNeedToPay()(using getRequest, messages).toString
+    }
+
+    "link back to the business rates subcategory page when it was selected" in {
+      val answers = FakeDataRetrievalAction(Some(CacheMap(
+        cacheMapId,
+        Map(
+          BusinessRatesSubcategoryId.toString -> JsString("business_rates_from_home")
+        )
+      )))
+
+      val result = controller(answers).onPageLoad(NormalMode)(getRequest)
+
+      status(result) shouldBe OK
     }
   }

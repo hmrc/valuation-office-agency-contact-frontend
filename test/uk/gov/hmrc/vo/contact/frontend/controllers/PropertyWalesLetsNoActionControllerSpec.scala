@@ -147,4 +147,8 @@ class PropertyWalesLetsNoActionControllerSpec extends ControllerSpecBase:
       redirectLocation(result) shouldBe Some(routes.SessionExpiredController.onPageLoad.url)
     }
 
+    "provide the configured execution context" in {
+      controller().given_ExecutionContext should not be null
+    }
+
   }

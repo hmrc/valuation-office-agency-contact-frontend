@@ -79,7 +79,7 @@ class DatePropertyChangedController @Inject() (
       case (None, Some("business_rates_not_used"))   => Right("datePropertyChanged.notUsed")
       case _                                         => Left("Unknown enquiry category in enquiry key")
 
-  private def backLink(answers: UserAnswers, mode: Mode) =
+  private[controllers] def backLink(answers: UserAnswers, mode: Mode) =
     (answers.councilTaxSubcategory, answers.businessRatesSubcategory) match
       case (Some("council_tax_business_uses"), None) => routes.CouncilTaxSubcategoryController.onPageLoad(mode).url
       case (Some("council_tax_area_change"), None)   => routes.CouncilTaxSubcategoryController.onPageLoad(mode).url

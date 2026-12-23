@@ -89,7 +89,7 @@ class JourneyController @Inject() (
     )
   }
 
-  private def redirectWithLang(call: Call, langOpt: Option[Lang]): Result =
+  private[controllers] def redirectWithLang(call: Call, langOpt: Option[Lang]): Result =
     langOpt match
       case Some(lang) => Redirect(call).withLang(lang).flashing(flashWithSwitchIndicator)
       case _          => Redirect(call)
@@ -97,7 +97,7 @@ class JourneyController @Inject() (
   private def getAnswersAndPage(key: String) =
     getData andThen requireData andThen journeyMap.getPage(key)
 
-  private def journeyView(form: Form[String], key: String)(using request: JourneyPageRequest[?], page: Page[String]): Appendable =
+  private[controllers] def journeyView(form: Form[String], key: String)(using request: JourneyPageRequest[?], page: Page[String]): Appendable =
     val backLinkUrl = page.previousPage(request.userAnswers).url
 
     page match

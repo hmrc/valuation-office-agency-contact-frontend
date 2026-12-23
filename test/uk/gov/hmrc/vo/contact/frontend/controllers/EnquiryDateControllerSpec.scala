@@ -85,4 +85,10 @@ class EnquiryDateControllerSpec extends ControllerSpecBase:
       status(result)           shouldBe SEE_OTHER
       redirectLocation(result) shouldBe Some(onwardRoute.url)
     }
+
+    "return a Bad Request when invalid data is submitted" in {
+      val postRequest = getRequest.withMethod("POST").withFormUrlEncodedBody(("value", "not-a-date"))
+
+      status(controller().onSubmit(NormalMode)(postRequest)) shouldBe BAD_REQUEST
+    }
   }

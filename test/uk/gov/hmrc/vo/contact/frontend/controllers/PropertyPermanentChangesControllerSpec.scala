@@ -51,4 +51,8 @@ class PropertyPermanentChangesControllerSpec extends ControllerSpecBase:
       contentAsString(result) shouldBe viewAsString
     }
 
+    "provide the configured execution context" in {
+      controller.given_ExecutionContext should not be null
+    }
+
   }

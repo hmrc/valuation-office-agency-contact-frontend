@@ -75,7 +75,7 @@ class TellUsMoreController @Inject() (
       )
   }
 
-  private def requiredErrorMessage(userAnswers: UserAnswers): String =
+  private[controllers] def requiredErrorMessage(userAnswers: UserAnswers): String =
     if userAnswers.propertyWindEnquiry.isDefined then
       "error.tellUsMore.poorRepair.required"
     else if userAnswers.councilTaxSubcategory.contains("council_tax_area_change") then
@@ -119,7 +119,7 @@ class TellUsMoreController @Inject() (
       case (Some("business_rates"), _, _, _)                                       => Right("tellUsMore.ndr-reference")
       case _                                                                       => Left("Unknown enquiry category in enquiry key")
 
-  private def backLink(answers: UserAnswers, mode: Mode): String =
+  private[controllers] def backLink(answers: UserAnswers, mode: Mode): String =
     ((
       answers.councilTaxSubcategory,
       answers.businessRatesSubcategory,

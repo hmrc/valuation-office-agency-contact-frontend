@@ -68,6 +68,12 @@ class ContactReasonControllerSpec extends ControllerSpecBase:
       redirectLocation(result) shouldBe Some(onwardRoute.url)
     }
 
+    "return a Bad Request when invalid data is submitted" in {
+      val postRequest = getRequest.withMethod("POST").withFormUrlEncodedBody(("reason", "invalid"))
+
+      status(controller().onSubmit(postRequest)) shouldBe BAD_REQUEST
+    }
+
     "redirect from old URL to new URL" in {
       val result = controller().redirect()(getRequest)
 
