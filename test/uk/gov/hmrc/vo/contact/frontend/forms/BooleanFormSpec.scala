@@ -46,4 +46,14 @@ class BooleanFormSpec extends FormSpec:
       val expectedError = error("value", errorKey)
       checkForError(BooleanForm(errorKey), emptyForm, expectedError)
     }
+
+    "use the default error key" in {
+      val form = BooleanForm()
+      checkForError(form, emptyForm, error("value", "error.boolean"))
+    }
+
+    "unbind boolean values" in {
+      BooleanForm(errorKey).fill(true).data  shouldBe Map("value" -> "true")
+      BooleanForm(errorKey).fill(false).data shouldBe Map("value" -> "false")
+    }
   }

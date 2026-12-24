@@ -55,4 +55,9 @@ class WithRequiredBooleanMappingSpec extends FormSpec:
       val expectedError = error("value", "error.boolean")
       checkForError(testForm, emptyForm, expectedError)
     }
+
+    "unbind boolean values" in {
+      testForm.fill(true).data  shouldBe Map("value" -> "true")
+      testForm.fill(false).data shouldBe Map("value" -> "false")
+    }
   }

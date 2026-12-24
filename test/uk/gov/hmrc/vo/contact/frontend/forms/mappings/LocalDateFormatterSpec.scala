@@ -130,6 +130,20 @@ class LocalDateFormatterSpec extends BaseSpec:
         Some(LocalDate.of(2020, 1, 4))
     }
 
+    "accepts the earliest valid year" in {
+      formatter.bind(keyValue, Map(inputDay -> "1", inputMonth -> "01", inputYear -> "1900")).toOption.get shouldBe
+        Some(LocalDate.of(1900, 1, 1))
+    }
+
+    "returns a year range error when the date is before the earliest effective date" in {
+      val date = LocalDate.of(1900, 1, 1).minusDays(1)
+
+      formatter.bind(
+        keyValue,
+        Map(inputDay -> date.getDayOfMonth.toString, inputMonth -> date.getMonthValue.toString, inputYear -> date.getYear.toString)
+      ).swap.toOption.get shouldBe List(FormError(keyValue, yearRange), FormError(keyValue, year))
+    }
+
     "returns date variables when the unbind func is called" in {
       formatter.unbind(keyValue, Some(LocalDate.of(2020, 1, 4))) shouldBe
         Map(inputDay -> "4", inputMonth -> "1", inputYear -> "2020")

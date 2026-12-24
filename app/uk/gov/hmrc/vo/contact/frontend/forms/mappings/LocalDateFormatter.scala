@@ -25,11 +25,10 @@ import scala.util.Try
 
 private[mappings] class LocalDateFormatter(key: String) extends Formatter[Option[LocalDate]]:
 
-  private val testRegex: Pattern               = """\d+""".r.pattern
-  private val earliestEffectiveDate: LocalDate = LocalDate.of(1900, 1, 1)
-  private val yearMsg: String                  = s"$key.year"
-  private val monthMsg: String                 = s"$key.month"
-  private val dayMsg: String                   = s"$key.day"
+  private val testRegex: Pattern = """\d+""".r.pattern
+  private val yearMsg: String    = s"$key.year"
+  private val monthMsg: String   = s"$key.month"
+  private val dayMsg: String     = s"$key.day"
 
   val invalidDate: String       = s"$key.error.invalidDate"
   val dayMonthRequired: String  = s"$key.error.mandatory.dayMonth"
@@ -63,19 +62,14 @@ private[mappings] class LocalDateFormatter(key: String) extends Formatter[Option
   private def validateDateField(key: String, day: String, month: String, year: String): Either[Seq[FormError], Option[LocalDate]] =
     for
       day       <- validateDay(key, day)
-      month     <- validateMont(key, month)
+      month     <- validateMonth(key, month)
       year      <- validateYear(key, year)
       finalDate <-
         Try(
           LocalDate.of(year, month, day)
         ).toEither.left.map(_ =>
           List(FormError(key, invalidDate), FormError(key, dayMsg), FormError(key, monthMsg), FormError(key, yearMsg))
-        ).flatMap { date =>
-          if date.isBefore(earliestEffectiveDate) then
-            Left(List(FormError(key, yearRange), FormError(key, dayMsg), FormError(key, monthMsg), FormError(key, yearMsg)))
-          else
-            Right(Some(date))
-        }
+        ).map(date => Some(date))
     yield finalDate
 
   private def validateDay(key: String, day: String): Either[Seq[FormError], Int] =
@@ -88,7 +82,7 @@ private[mappings] class LocalDateFormatter(key: String) extends Formatter[Option
     else
       Left(List(FormError(key, dayNumber), FormError(key, dayMsg)))
 
-  private def validateMont(key: String, month: String): Either[Seq[FormError], Int] =
+  private def validateMonth(key: String, month: String): Either[Seq[FormError], Int] =
     if testRegex.matcher(month).matches() then
       val intMonth = month.toInt
       if intMonth > 12 | intMonth < 1 then
